@@ -1,0 +1,201 @@
+name: Reduce portfolio page weight and mobile network contention
+on:
+  push:
+    branches: [portfolio-lightweight-mobile-20261211]
+    paths: ['.github/workflows/portfolio-lightweight-mobile.yml']
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Reduce embedded previews while retaining visible image fallback
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageOps, ImageCms
+          from pathlib import Path
+          from io import BytesIO
+          import base64, re, json
+          page=Path('index.html')
+          original=page.read_text(encoding='utf-8')
+          report=[]
+          def convert(m):
+              tag=m.group()
+              name=re.search(r'data-original="([^"]+)"',tag).group(1)
+              old=re.search(r'src="data:image/[^"]+"',tag).group()
+              if name.startswith('img27_'):
+                  report.append({'file':name,'kept_seal':True,'encoded_bytes':len(old)})
+                  return tag
+              hero=name.startswith('img01_')
+              with Image.open(name) as raw:
+                  im=ImageOps.exif_transpose(raw)
+                  alpha='A' in im.getbands() or 'transparency' in im.info
+                  profile=im.info.get('icc_profile')
+                  im=im.convert('RGBA' if alpha else 'RGB')
+                  if alpha and im.getchannel('A').getextrema()==(255,255):
+                      alpha=False
+                      im=im.convert('RGB')
+                  if profile:
+                      try:
+                          a=im.getchannel('A') if alpha else None
+                          im=ImageCms.profileToProfile(im.convert('RGB'),BytesIO(profile),ImageCms.createProfile('sRGB'),outputMode='RGB')
+                          if a is not None: im.putalpha(a)
+                      except Exception: pass
+                  im.thumbnail((480,300) if hero else (300,400),Image.Resampling.LANCZOS)
+                  limit=12500 if hero else 6200
+                  for step in range(7):
+                      buf=BytesIO()
+                      if alpha:
+                          im.save(buf,'WEBP',quality=max(35,65-step*7),method=6)
+                      else:
+                          im.save(buf,'JPEG',quality=max(35,72-step*7),optimize=True)
+                      data=buf.getvalue()
+                      if len(data)<=limit: break
+                      im.thumbnail((max(100,int(im.width*.88)),max(100,int(im.height*.88))),Image.Resampling.LANCZOS)
+                  mime='image/webp' if alpha else 'image/jpeg'
+              with Image.open(BytesIO(data)) as check: check.verify()
+              new='src="data:'+mime+';base64,'+base64.b64encode(data).decode()+'"'
+              report.append({'file':name,'preview_bytes':len(data),'dimensions':im.size,'encoded_bytes':len(new)})
+              return tag.replace(old,new,1)
+          s=re.sub(r'<img\b[^>]*\bdata-original="[^"]+"[^>]*>',convert,original,flags=re.S)
+          # Never load the external video player until the visitor requests it.
+          s=re.sub(r'<iframe\b[^>]*>\s*</iframe>',lambda m:'<button type="button" class="film-play" data-video="'+re.search(r'src="([^"]+)"',m.group()).group(1).replace('&','&amp;')+'"><span class="film-play-icon" aria-hidden="true">▶</span><span>播放完整影片 · Play Film</span></button>',s,count=1,flags=re.S)
+          s=s.replace('</style>',"""
+            .film-play{position:absolute;inset:0;width:100%;height:100%;border:0;background:linear-gradient(135deg,#171511,#0c0c0c);color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;cursor:pointer;font:inherit;}
+            .film-play-icon{display:grid;place-items:center;width:58px;height:58px;border:1px solid var(--gold);border-radius:50%;font-size:23px;}
+            .film-play:hover{background:#1d1a15;}
+            @media(max-width:900px),(pointer:coarse){nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0c0c0c;}.cursor-glow{display:none;}}
+          </style>""",1)
+          s=re.sub(r'// Every image starts with a real, embedded preview\.[\s\S]*?(?=</script>)',lambda m:r'''
+          // Keep a decoded embedded preview in place until a single fetched image
+          // is ready. Cancel offscreen transfers and never retry in a tight loop.
+          (function(){
+            const imgs=Array.from(document.querySelectorAll('img[data-original]:not(.seal-artwork)'));
+            const mobile=window.matchMedia('(max-width:900px),(pointer:coarse)').matches;
+            const active=new Map(), done=new Set(), failed=new Map(), objectUrls=new Map();
+            const maxConcurrent=mobile?1:2;
+            const previews=new Map(imgs.map(img=>[img,img.getAttribute('src')]));
+            let queued=false;
+            function variants(str){return str.split(',').map(s=>s.trim().split(/\s+/)).map(([url,w])=>({url,w:parseInt(w)||0})).sort((a,b)=>a.w-b.w);}
+            function nearby(img,margin){const r=img.getBoundingClientRect();return r.top<innerHeight+margin&&r.bottom>-margin;}
+            function rank(img){const r=img.getBoundingClientRect();return r.bottom<0?-r.bottom:r.top>innerHeight?r.top-innerHeight:0;}
+            async function upgrade(img){
+              const ctl=new AbortController();
+              active.set(img,ctl);
+              const timer=setTimeout(()=>ctl.abort(),mobile?8000:12000);
+              let blobUrl;
+              try{
+                const list=variants(mobile?img.dataset.mobile:img.dataset.desktop);
+                const width=img.getBoundingClientRect().width;
+                const wanted=Math.ceil(width*(mobile?1.15:Math.min(devicePixelRatio||1,2)));
+                const chosen=list.find(x=>x.w>=wanted)||list[list.length-1];
+                const response=await fetch(chosen.url,{signal:ctl.signal,cache:'force-cache'});
+                if(!response.ok)throw Error('image request failed');
+                const blob=await response.blob();
+                if(ctl.signal.aborted)throw Error('image request cancelled');
+                blobUrl=URL.createObjectURL(blob);
+                const probe=new Image();
+                probe.src=blobUrl;
+                if(probe.decode)await probe.decode();
+                else await new Promise((resolve,reject)=>{if(probe.complete&&probe.naturalWidth)resolve();else{probe.onload=resolve;probe.onerror=reject;}});
+                if(!probe.naturalWidth||ctl.signal.aborted)throw Error('image not ready');
+                img.addEventListener('error',()=>{img.src=previews.get(img);},{once:true});
+                img.src=blobUrl;
+                objectUrls.set(img,blobUrl);
+                blobUrl=null;
+                done.add(img);
+              }catch(e){
+                if(blobUrl)URL.revokeObjectURL(blobUrl);
+                if(!nearby(img,innerHeight))failed.delete(img);
+                else failed.set(img,Date.now()+30000);
+              }finally{
+                clearTimeout(timer);
+                active.delete(img);
+                schedule();
+              }
+            }
+            function pump(){
+              queued=false;
+              if(document.hidden)return;
+              for(const [img,ctl] of active)if(!nearby(img,innerHeight))ctl.abort();
+              const next=imgs.filter(img=>!active.has(img)&&!done.has(img)&&(failed.get(img)||0)<Date.now()&&nearby(img,mobile?180:600)).sort((a,b)=>rank(a)-rank(b));
+              while(active.size<maxConcurrent&&next.length)upgrade(next.shift());
+            }
+            function schedule(){if(!queued){queued=true;requestAnimationFrame(pump);}}
+            addEventListener('scroll',schedule,{passive:true});
+            addEventListener('resize',schedule,{passive:true});
+            addEventListener('pageshow',schedule);
+            addEventListener('online',()=>{failed.clear();schedule();});
+            document.addEventListener('visibilitychange',schedule);
+            document.querySelectorAll('.film-play').forEach(button=>button.addEventListener('click',()=>{
+              const frame=document.createElement('iframe');
+              frame.title='落差 · The Lost Artist';
+              frame.src=button.dataset.video;
+              frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;';
+              frame.allowFullscreen=true;
+              button.replaceWith(frame);
+            }));
+            schedule();
+          })();
+
+          ''',s,count=1)
+          s=re.sub(r'<meta name="portfolio-build" content="[^"]+">','<meta name="portfolio-build" content="lightweight-mobile-20261211">',s)
+          assert len(report)==35
+          assert re.findall(r'data-original="([^"]+)"',original)==re.findall(r'data-original="([^"]+)"',s)
+          assert re.findall(r'<a\b[^>]*href="([^"]+)"',original)==re.findall(r'<a\b[^>]*href="([^"]+)"',s)
+          assert re.findall(r'<img\b[^>]*class="seal-artwork"[^>]*>',original)==re.findall(r'<img\b[^>]*class="seal-artwork"[^>]*>',s)
+          assert len(s.encode())<450000, len(s.encode())
+          assert '<iframe' not in s and 'data-video=' in s
+          for path in re.findall(r'web-images/[\w./-]+\.(?:webp|jpg|png)',s): assert Path(path).is_file(),path
+          page.write_text(s,encoding='utf-8')
+          report={'before_html_bytes':len(original.encode()),'after_html_bytes':len(s.encode()),'images':report}
+          Path('web-images/lightweight-mobile-report.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+          print('HTML bytes before:',report['before_html_bytes'],'after:',report['after_html_bytes'])
+          PY
+      - name: Install mobile browsers
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium webkit
+      - name: Verify mobile fallback and navigation on slow or failed requests
+        run: |
+          python -m http.server 8000 >/tmp/portfolio-http.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              for kind,device in [(p.webkit,'iPhone 13'),(p.chromium,'Pixel 7')]:
+                  browser=kind.launch(headless=True)
+                  for blocked in [True,False]:
+                      page=browser.new_page(**p.devices[device])
+                      requests=[]
+                      page.on('request',lambda r:requests.append(r.url))
+                      if blocked:
+                          page.route('**/*',lambda route:route.abort() if route.request.resource_type in ('image','fetch') and not route.request.url.startswith(('data:','blob:')) else route.continue_())
+                      page.goto('http://127.0.0.1:8000/',wait_until='domcontentloaded')
+                      images=page.locator('img')
+                      assert images.count()==35
+                      for i in range(35):
+                          img=images.nth(i)
+                          img.scroll_into_view_if_needed()
+                          img.evaluate("""async el=>{for(let n=0;n<12;n++){try{await el.decode();if(el.naturalWidth>0)return;}catch(e){}await new Promise(r=>setTimeout(r,200));}throw Error(el.dataset.original);}""")
+                          assert img.evaluate("el=>el.naturalWidth>0&&el.getBoundingClientRect().width>0")
+                      if blocked: assert page.locator('img[src^="data:image/"]').count()==35
+                      assert not any('player.bilibili.com' in r for r in requests)
+                      assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
+                      assert page.locator('.seal-artwork').evaluate("el=>getComputedStyle(el).mixBlendMode==='normal'&&getComputedStyle(el).opacity==='1'")
+                      print(device,'blocked network' if blocked else 'normal network',': 35 images visible, video deferred, no overflow')
+                      page.close()
+                  browser.close()
+          PY
+      - name: Commit validated version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html web-images/lightweight-mobile-report.json
+          git commit -m "Reduce HTML weight and prioritize visible mobile images"
+          git push origin HEAD:portfolio-lightweight-mobile-20261211
