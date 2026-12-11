@@ -1,0 +1,93 @@
+name: Prepare optimized portfolio images
+on:
+  push:
+    branches: [portfolio-performance-20261211]
+    paths: ['.github/workflows/portfolio-image-optimization.yml']
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Generate responsive WebP copies and verify references
+        shell: bash
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageOps, ImageCms
+          from pathlib import Path
+          from io import BytesIO
+          import re, json
+          p = Path('index.html')
+          html = p.read_text(encoding='utf-8')
+          out = Path('web-images')
+          out.mkdir(exist_ok=True)
+          report = []
+          def convert(m):
+              tag = m.group()
+              name = re.search(r'\bsrc="([^"]+)"',tag).group(1)
+              if not re.fullmatch(r'img[\w.-]+\.(?:jpg|jpeg|png)',name,re.I):
+                  return tag
+              path = Path(name)
+              with Image.open(path) as raw:
+                  im = ImageOps.exif_transpose(raw)
+                  alpha = 'A' in im.getbands() or 'transparency' in im.info
+                  profile = im.info.get('icc_profile')
+                  im = im.convert('RGBA' if alpha else 'RGB')
+                  if profile:
+                      try:
+                          a = im.getchannel('A') if alpha else None
+                          im = ImageCms.profileToProfile(im.convert('RGB'),BytesIO(profile),ImageCms.createProfile('sRGB'),outputMode='RGB')
+                          if a is not None: im.putalpha(a)
+                      except Exception:
+                          print('ICC conversion unavailable for',name)
+                  w,h = im.size
+                  hero = name.startswith('img01_')
+                  small = name.startswith(('img03_','img27_'))
+                  design = bool(re.match(r'img(?:17|18|19|20|21|22|23|24|25|26|28|29|30|31|32|33|34)',name))
+                  limit = 2560 if hero else 480 if small else 2400 if design else 1920
+                  maxw = min(w,limit)
+                  widths = sorted(set(min(maxw,x) for x in ([640,1280,1920,maxw] if hero else [maxw] if small else [480,960,maxw])))
+                  variants = []
+                  for ww in widths:
+                      hh = max(1,round(h*ww/w))
+                      pic = im if (ww,hh)==(w,h) else im.resize((ww,hh),Image.Resampling.LANCZOS)
+                      dest = out / (path.stem+'-'+str(ww)+'.webp')
+                      pic.save(dest,'WEBP',quality=91 if design else 86,method=5)
+                      with Image.open(dest) as verify:
+                          verify.verify()
+                      variants.append((ww,str(dest),dest.stat().st_size))
+                  tag = tag[:-1] + f' width="{w}" height="{h}">'
+                  report.append({'file':name,'original_bytes':path.stat().st_size,'largest_webp_bytes':variants[-1][2],'variants':variants})
+                  if variants[-1][2] >= path.stat().st_size:
+                      for _,f,_ in variants: Path(f).unlink()
+                      report[-1]['kept_original'] = True
+                      return tag
+                  sizes = '100vw' if hero else '160px' if small else '(max-width: 800px) 94vw, 1200px' if name.startswith(('img04_','img10_','img20_','img28_','img29_','img30_','img34_','img35_')) else '(max-width: 800px) 94vw, 650px'
+                  srcset = ', '.join(f'{f} {ww}w' for ww,f,_ in variants)
+                  return f'<picture style="display:contents"><source type="image/webp" srcset="{srcset}" sizes="{sizes}">{tag}</picture>'
+          result = re.sub(r'<img\b[^>]*>',convert,html)
+          assert len(report)==len(re.findall(r'<img\b',html))==35
+          assert re.findall(r'<img\b[^>]*\bsrc="([^"]+)"',html)==re.findall(r'<img\b[^>]*\bsrc="([^"]+)"',result)
+          assert result.count('loading="lazy"')==html.count('loading="lazy"')
+          result = result.replace('  .img-nat img[loading="lazy"]:not([width]){min-height:180px;}\n','').replace('  .img-nat img[loading="lazy"].image-ready{min-height:0;}\n','')
+          result = re.sub(r'// ── 图片加载完成后释放占位；保留原有区块与网格滚动动画 ──[\s\S]*?(?=</script>)','',result)
+          p.write_text(result,encoding='utf-8')
+          orig=sum(x['original_bytes'] for x in report)
+          optimized=sum(x['original_bytes'] if x.get('kept_original') else x['largest_webp_bytes'] for x in report)
+          print('Original bytes:',orig,'Optimized maximum bytes:',optimized)
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          Path('web-images/report.json').write_text(json.dumps({'original_bytes':orig,'optimized_max_bytes':optimized,'images':report},ensure_ascii=False,indent=2),encoding='utf-8')
+          PY
+      - name: Commit verified image variants to optimization branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html web-images
+          git commit -m "Generate responsive WebP images and reserve intrinsic dimensions"
+          git push origin HEAD:portfolio-performance-20261211

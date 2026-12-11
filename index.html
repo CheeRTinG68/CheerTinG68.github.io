@@ -85,7 +85,7 @@
 
   /* ── HERO ── */
   #hero{padding:0;margin-top:53px;overflow:hidden;}
-  #hero .img-nat{animation:heroReveal 1s .3s cubic-bezier(.22,1,.36,1) both;}
+  #hero .img-nat{animation:heroReveal .4s 0s cubic-bezier(.22,1,.36,1) both;}
   @keyframes heroReveal{from{opacity:0;transform:scale(1.04);}to{opacity:1;transform:scale(1);}}
   #hero .img-nat img{transform:none;filter:none;}/* override hover scale for hero */
   #hero .img-nat:hover img{transform:none;filter:none;}
@@ -204,15 +204,20 @@
     position:fixed;inset:0;z-index:999;background:var(--bg);
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:20px;
-    animation:loaderOut .4s 1.2s ease forwards;
+    animation:loaderOut .25s .1s ease forwards;
     pointer-events:none;
   }
   @keyframes loaderOut{to{opacity:0;visibility:hidden;}}
-  .loader-name{font-family:var(--serif);font-size:clamp(24px,4vw,40px);letter-spacing:.2em;color:var(--gold);opacity:0;animation:fadeUp .6s .1s ease forwards;}
-  .loader-sub{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);opacity:0;animation:fadeUp .6s .3s ease forwards;}
-  .loader-line{width:0;height:1px;background:var(--gold);animation:lineGrow .8s .2s ease forwards;}
+  .loader-name{font-family:var(--serif);font-size:clamp(24px,4vw,40px);letter-spacing:.2em;color:var(--gold);opacity:0;animation:fadeUp .2s 0s ease forwards;}
+  .loader-sub{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);opacity:0;animation:fadeUp .2s 0s ease forwards;}
+  .loader-line{width:0;height:1px;background:var(--gold);animation:lineGrow .25s 0s ease forwards;}
   @keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
   @keyframes lineGrow{to{width:160px;}}
+  @media(prefers-reduced-motion:reduce){
+    #loader{display:none;}
+    #hero .img-nat{animation:none;}
+    .reveal,.reveal-left,.reveal-right,.stagger>*{opacity:1!important;transform:none!important;transition:none!important;}
+  }
 </style>
 </head>
 <body>
@@ -241,7 +246,7 @@
 
 <!-- HERO -->
 <section id="hero" style="position:relative;">
-  <div class="img-nat"><img src="img01_cover_banner.jpg" alt="丁齐儿 Cheer Ting · Portfolio 2026 封面"></div>
+  <div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img01_cover_banner-640.webp 640w, web-images/img01_cover_banner-1280.webp 1280w, web-images/img01_cover_banner-1672.webp 1672w" sizes="100vw"><img loading="eager" fetchpriority="high" decoding="async" src="img01_cover_banner.jpg" alt="丁齐儿 Cheer Ting · Portfolio 2026 封面" width="1672" height="941"></picture></div>
   <div class="scroll-ind" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
     <div class="scroll-ind-dot"></div>
     <div class="scroll-ind-line"></div>
@@ -254,7 +259,7 @@
     <div class="reveal-left" style="position:sticky;top:80px;">
       <div style="display:flex;align-items:center;gap:20px;margin-bottom:28px;">
         <div class="avatar-wrap" style="flex-shrink:0;margin-bottom:0;">
-          <img src="img03_avatar_illustration.png" alt="Qier Ding 插画形象">
+          <picture style="display:contents"><source type="image/webp" srcset="web-images/img03_avatar_illustration-480.webp 480w" sizes="160px"><img loading="lazy" decoding="async" src="img03_avatar_illustration.png" alt="Qier Ding 插画形象" width="1134" height="1134"></picture>
         </div>
         <div>
           <div class="label">About · 关于</div>
@@ -276,7 +281,7 @@
       <p style="font-size:12px;letter-spacing:.07em;color:var(--muted);margin-top:8px;line-height:2;">澳門大學 · University of Macau<br>哲学硕士（教育行政管理）· MPhil Education Administration</p>
     </div>
     <div class="reveal-right">
-      <div class="img-nat"><img src="img02_sunset_river.jpg" alt="南京长江日落"></div>
+      <div class="img-nat"><img loading="lazy" decoding="async" src="img02_sunset_river.jpg" alt="南京长江日落" width="724" height="1086"></div>
     </div>
   </div>
 </section>
@@ -313,10 +318,10 @@
         <span class="award">第十三届中国高校影视学会 · 短视频单元二等奖</span>
       </div>
       <div class="reveal-right">
-        <div class="img-nat"><img src="img05_luocha_still_mirror.jpg" alt="落差 — 镜像反射静帧"></div>
+        <div class="img-nat"><img loading="lazy" decoding="async" src="img05_luocha_still_mirror.jpg" alt="落差 — 镜像反射静帧" width="986" height="796"></div>
         <div class="stills2">
-          <div class="img-nat"><img src="img06_luocha_still_sofa.jpg" alt="落差 — 室内沙发场景"></div>
-          <div class="img-nat"><img src="img07_band_portrait.jpg" alt="落差 — 乐队蓝调人像"></div>
+          <div class="img-nat"><img loading="lazy" decoding="async" src="img06_luocha_still_sofa.jpg" alt="落差 — 室内沙发场景" width="1022" height="720"></div>
+          <div class="img-nat"><img loading="lazy" decoding="async" src="img07_band_portrait.jpg" alt="落差 — 乐队蓝调人像" width="1080" height="1080"></div>
         </div>
       </div>
     </div>
@@ -325,7 +330,7 @@
     <div class="reveal" style="margin-bottom:20px;">
       <div class="label" style="margin-bottom:12px;">完整影片 · Full Film</div>
       <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border:1px solid rgba(201,169,110,.2);">
-        <iframe
+        <iframe loading="lazy" title="落差 · The Lost Artist"
           src="https://player.bilibili.com/player.html?bvid=BV14jDuBcEA5&page=1&high_quality=1&danmaku=0"
           style="position:absolute;top:0;left:0;width:100%;height:100%;"
           scrolling="no" frameborder="0" allowfullscreen="true">
@@ -334,7 +339,7 @@
       <p class="cap" style="margin-top:10px;">《落差》The Lost Artist · 完整版 · Bilibili</p>
     </div>
     <div class="reveal" style="margin-bottom:12px;">
-      <div class="img-nat"><img src="img04_concert_stage.jpg" alt="落差 — 演出现场舞台摄影"></div>
+      <div class="img-nat"><img loading="lazy" decoding="async" src="img04_concert_stage.jpg" alt="落差 — 演出现场舞台摄影" width="1619" height="1080"></div>
       <p class="cap" style="margin-bottom:64px;">演出现场 · Live Performance Photography · Nanjing</p>
     </div>
 
@@ -355,12 +360,12 @@
         </div>
       </div>
       <div class="reveal-left">
-        <div class="img-nat"><img src="img08_tunnel_closeup.jpg" alt="表象之间 — 隧道场景近景"></div>
+        <div class="img-nat"><img loading="lazy" decoding="async" src="img08_tunnel_closeup.jpg" alt="表象之间 — 隧道场景近景" width="901" height="499"></div>
       </div>
     </div>
 
     <div class="reveal" style="margin-bottom:8px;">
-      <div class="img-nat"><img src="img10_tunnel_wide.jpg" alt="表象之间 — 隧道场景全景"></div>
+      <div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img10_tunnel_wide-480.webp 480w, web-images/img10_tunnel_wide-960.webp 960w, web-images/img10_tunnel_wide-1125.webp 1125w" sizes="(max-width: 800px) 94vw, 1200px"><img loading="lazy" decoding="async" src="img10_tunnel_wide.jpg" alt="表象之间 — 隧道场景全景" width="1125" height="624"></picture></div>
       <p class="cap">Between Selves — Tunnel Sequence · 表象之间 · 隧道场景</p>
     </div>
   </div>
@@ -374,7 +379,7 @@
 
     <div class="reveal" style="margin-bottom:72px;">
       <div style="display:grid;grid-template-columns:3fr 2fr;gap:44px;align-items:start;">
-        <div class="img-nat"><img src="img12_drone_light_wide.jpg" alt="陵光绕梅 — 无人机光绘广景"></div>
+        <div class="img-nat"><img loading="lazy" decoding="async" src="img12_drone_light_wide.jpg" alt="陵光绕梅 — 无人机光绘广景" width="1620" height="1080"></div>
         <div style="padding-top:20px;">
           <div class="label">03</div>
           <h3 class="ph-title">陵 光 绕 梅</h3>
@@ -390,7 +395,7 @@
         </div>
       </div>
       <div class="img-nat" style="margin-top:4px;">
-        <img src="img11_drone_light_closeup.jpg" alt="陵光绕梅 — 梅花近景仰拍">
+        <picture style="display:contents"><source type="image/webp" srcset="web-images/img11_drone_light_closeup-480.webp 480w, web-images/img11_drone_light_closeup-960.webp 960w, web-images/img11_drone_light_closeup-1920.webp 1920w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img11_drone_light_closeup.jpg" alt="陵光绕梅 — 梅花近景仰拍" width="3120" height="2080"></picture>
       </div>
       <!-- 创作手记 可展开 -->
       <div style="margin-top:40px;">
@@ -449,10 +454,10 @@
       <p style="font-size:12px;color:var(--muted);letter-spacing:.07em;margin-bottom:24px;">Canon EOS R50 · Street &amp; Nature Photography · Nanjing 南京</p>
     </div>
     <div class="grid4 stagger">
-      <div><div class="img-nat"><img src="img13_china_post_street.jpg" alt="街角中国邮政信箱"></div><p class="cap">街角 · 中国邮政</p></div>
-      <div><div class="img-nat"><img src="img14_snow_pavilion.jpg" alt="雪中湖亭"></div><p class="cap">雪中湖亭</p></div>
-      <div><div class="img-nat"><img src="img15_tower_haze.jpg" alt="高楼迷雾"></div><p class="cap">高楼迷雾</p></div>
-      <div><div class="img-nat"><img src="img16_swans.jpg" alt="黑白天鹅"></div><p class="cap">黑白天鹅</p></div>
+      <div><div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img13_china_post_street-480.webp 480w, web-images/img13_china_post_street-720.webp 720w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img13_china_post_street.jpg" alt="街角中国邮政信箱" width="720" height="1080"></picture></div><p class="cap">街角 · 中国邮政</p></div>
+      <div><div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img14_snow_pavilion-480.webp 480w, web-images/img14_snow_pavilion-720.webp 720w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img14_snow_pavilion.jpg" alt="雪中湖亭" width="720" height="1080"></picture></div><p class="cap">雪中湖亭</p></div>
+      <div><div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img15_tower_haze-480.webp 480w, web-images/img15_tower_haze-720.webp 720w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img15_tower_haze.jpg" alt="高楼迷雾" width="720" height="1080"></picture></div><p class="cap">高楼迷雾</p></div>
+      <div><div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img16_swans-480.webp 480w, web-images/img16_swans-720.webp 720w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img16_swans.jpg" alt="黑白天鹅" width="720" height="1080"></picture></div><p class="cap">黑白天鹅</p></div>
     </div>
   </div>
 </section>
@@ -472,22 +477,22 @@
       <!-- 上排：两张设计稿并列 -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;">
         <div>
-          <div class="img-nat"><img src="img17_poster_vertical.jpg" alt="Poster A · Modern Blue — 设计稿"></div>
+          <div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img17_poster_vertical-480.webp 480w, web-images/img17_poster_vertical-960.webp 960w, web-images/img17_poster_vertical-2400.webp 2400w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img17_poster_vertical.jpg" alt="Poster A · Modern Blue — 设计稿" width="3543" height="5011"></picture></div>
           <p class="cap">Poster A · Modern Blue · 现代蓝</p>
         </div>
         <div>
-          <div class="img-nat"><img src="img17b_poster_swiss.jpg" alt="Poster B · Swiss Grid — 设计稿"></div>
+          <div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img17b_poster_swiss-480.webp 480w, web-images/img17b_poster_swiss-960.webp 960w, web-images/img17b_poster_swiss-2400.webp 2400w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img17b_poster_swiss.jpg" alt="Poster B · Swiss Grid — 设计稿" width="3543" height="5011"></picture></div>
           <p class="cap">Poster B · Swiss Grid · 瑞士网格</p>
         </div>
       </div>
       <!-- 下排：两张实物照并列 -->
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
         <div>
-          <div class="img-nat"><img src="img18_poster_situ_A.jpg" alt="Poster A — 实物展示"></div>
+          <div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img18_poster_situ_A-480.webp 480w, web-images/img18_poster_situ_A-960.webp 960w, web-images/img18_poster_situ_A-1170.webp 1170w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img18_poster_situ_A.jpg" alt="Poster A — 实物展示" width="1170" height="1546"></picture></div>
           <p class="cap">Poster A · In Situ · 实物展示</p>
         </div>
         <div>
-          <div class="img-nat"><img src="img19_poster_situ_B.jpg" alt="Poster B — 实物展示"></div>
+          <div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img19_poster_situ_B-480.webp 480w, web-images/img19_poster_situ_B-960.webp 960w, web-images/img19_poster_situ_B-1170.webp 1170w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img19_poster_situ_B.jpg" alt="Poster B — 实物展示" width="1170" height="1546"></picture></div>
           <p class="cap">Poster B · In Situ · 实物展示</p>
         </div>
       </div>
@@ -500,7 +505,7 @@
       <h3 class="ds-title">2026 濠鏡研究生論壇</h3>
       <p class="ds-en">Hou Keang Postgraduate Symposium · Digital Display &amp; Print Banner</p>
       <p class="ds-body">以港珠澳大桥为核心视觉元素，融合科技感流线与湾区地标意象，统一论坛各环节的品牌调性。</p>
-      <div class="img-nat"><img src="img20_event_banner.png" alt="2026濠镜研究生论坛 活动横幅"></div>
+      <div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img20_event_banner-480.webp 480w, web-images/img20_event_banner-960.webp 960w, web-images/img20_event_banner-2400.webp 2400w" sizes="(max-width: 800px) 94vw, 1200px"><img loading="lazy" decoding="async" src="img20_event_banner.png" alt="2026濠镜研究生论坛 活动横幅" width="4724" height="2531"></picture></div>
     </div>
 
     <hr class="divider">
@@ -511,8 +516,8 @@
       <p class="ds-en">Participation Handbook · Cover &amp; Interior Spread · Bilingual Layout</p>
       <p class="ds-body">中英双语排版，涵盖封面设计、校园地图、论坛介绍等内页，视觉风格与整体品牌系统高度统一，兼顾可读性与设计感。</p>
       <div class="pair2">
-        <div><div class="img-nat"><img src="img21_handbook_cover.jpg" alt="参会手册封面"></div><p class="cap">Cover · 封面 · Bilingual Layout</p></div>
-        <div><div class="img-nat"><img src="img22_handbook_interior.jpg" alt="参会手册内页展开图"></div><p class="cap">Interior Spread · 内页展开 · Schedule &amp; Map</p></div>
+        <div><div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img21_handbook_cover-480.webp 480w, web-images/img21_handbook_cover-960.webp 960w, web-images/img21_handbook_cover-2400.webp 2400w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img21_handbook_cover.jpg" alt="参会手册封面" width="3840" height="2160"></picture></div><p class="cap">Cover · 封面 · Bilingual Layout</p></div>
+        <div><div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img22_handbook_interior-480.webp 480w, web-images/img22_handbook_interior-960.webp 960w, web-images/img22_handbook_interior-2400.webp 2400w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img22_handbook_interior.jpg" alt="参会手册内页展开图" width="3840" height="2160"></picture></div><p class="cap">Interior Spread · 内页展开 · Schedule &amp; Map</p></div>
       </div>
     </div>
 
@@ -524,8 +529,8 @@
       <p class="ds-en">XiaoHongShu Series · 专家介绍 &amp; 获奖名单</p>
       <p class="ds-body">为濠镜研究生论坛时代沙龙板块制作系列小红书推文，涵盖评审专家介绍及获奖名单公示，采用竖屏滚动排版，视觉清晰，信息层级分明。</p>
       <div class="xhs-pair">
-        <div class="img-nat"><img src="img23_xhs_intro.jpg" alt="小红书推文 — 时代沙龙专家介绍"></div>
-        <div class="img-nat"><img src="img24_xhs_awards.jpg" alt="小红书推文 — 获奖名单公示"></div>
+        <div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img23_xhs_intro-480.webp 480w, web-images/img23_xhs_intro-960.webp 960w, web-images/img23_xhs_intro-2400.webp 2400w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img23_xhs_intro.jpg" alt="小红书推文 — 时代沙龙专家介绍" width="2484" height="3320"></picture></div>
+        <div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img24_xhs_awards-480.webp 480w, web-images/img24_xhs_awards-960.webp 960w, web-images/img24_xhs_awards-2400.webp 2400w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img24_xhs_awards.jpg" alt="小红书推文 — 获奖名单公示" width="2484" height="3320"></picture></div>
       </div>
     </div>
 
@@ -537,14 +542,14 @@
         <div>
           <div class="label" style="margin-bottom:12px;">濠镜论坛 Logo · Visual Identity</div>
           <div style="background:#edf0f7;padding:20px;">
-            <img src="img25_logo.jpg" alt="濠镜论坛 Logo — 莲花祥云设计" style="width:100%;height:auto;display:block;">
+            <picture style="display:contents"><source type="image/webp" srcset="web-images/img25_logo-480.webp 480w, web-images/img25_logo-960.webp 960w, web-images/img25_logo-1459.webp 1459w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img25_logo.jpg" alt="濠镜论坛 Logo — 莲花祥云设计" style="width:100%;height:auto;display:block;" width="1459" height="1348"></picture>
           </div>
           <p style="font-size:12px;color:var(--muted);line-height:1.8;margin-top:14px;">以莲花为核心图腾，取其「出淤泥而不染」之意；祥云环绕，呼应澳门「濠镜」的历史底蕴；深蓝底色与金色莲花形成冷暖对比，兼具古典意蕴与现代气质。</p>
         </div>
         <div>
           <div class="label" style="margin-bottom:12px;">濠镜主题 PPT 背景图 · Background Series</div>
           <div class="img-nat">
-            <img src="img26_ppt_bg.jpg" alt="濠镜主题 PPT 背景图">
+            <picture style="display:contents"><source type="image/webp" srcset="web-images/img26_ppt_bg-480.webp 480w, web-images/img26_ppt_bg-960.webp 960w, web-images/img26_ppt_bg-2400.webp 2400w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img26_ppt_bg.jpg" alt="濠镜主题 PPT 背景图" width="3840" height="2160"></picture>
           </div>
           <p style="font-size:12px;color:var(--muted);line-height:1.8;margin-top:14px;">以港珠澳大桥为核心视觉元素，融合科技感线条与湾区地标意象，构建贯穿整场论坛的完整视觉体系，统一各环节的视觉呈现。</p>
         </div>
@@ -558,9 +563,9 @@
   <div class="wrap">
     <!-- 序页 -->
     <div class="reveal" style="text-align:center;padding:40px 0 64px;">
-      <img src="img27_calligraphy.jpeg" alt="濯缨阁印"
+      <picture style="display:contents"><source type="image/webp" srcset="web-images/img27_calligraphy-480.webp 480w" sizes="160px"><img loading="lazy" decoding="async" src="img27_calligraphy.jpeg" alt="濯缨阁印"
            style="width:160px;height:160px;object-fit:contain;
-                  mix-blend-mode:multiply;opacity:.92;margin-bottom:28px;display:block;margin-left:auto;margin-right:auto;">
+                  mix-blend-mode:multiply;opacity:.92;margin-bottom:28px;display:block;margin-left:auto;margin-right:auto;" width="1984" height="1984"></picture>
       <div style="display:flex;align-items:center;justify-content:center;gap:20px;margin-bottom:20px;">
         <div style="height:1px;width:60px;background:var(--gold-dim);"></div>
         <span style="font-family:var(--serif);font-size:56px;color:rgba(201,169,110,.15);line-height:1;">IV</span>
@@ -576,9 +581,9 @@
       <p class="ds-en">20th University of Macau Postgraduate Association · Leadership Election · 2025</p>
       <p class="ds-body">为澳门大学研究生会第二十届领导机关选举专项设计的三组横幅，每一幅均将中国古典绘画传统与当代水彩插画相融合，呈现澳大校园、古澳门两大主题风格。Series of 3 · Digital Display · 1818 × 639 px.</p>
       <div style="display:flex;flex-direction:column;gap:6px;margin-top:16px;">
-        <div><div class="img-nat"><img src="img28_election_banner1.jpg" alt="选举横幅 — 澳大校园水彩版"></div><p class="cap">澳大版 · University of Macau Campus · Watercolour</p></div>
-        <div><div class="img-nat"><img src="img29_election_banner2.jpg" alt="选举横幅 — 古澳门版 I 插画"></div><p class="cap">古澳門版 I · Historical Macao · Illustration</p></div>
-        <div><div class="img-nat"><img src="img30_election_banner3.jpg" alt="选举横幅 — 古澳门版 II 水彩"></div><p class="cap">古澳門版 II · Historical Macao · Watercolour</p></div>
+        <div><div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img28_election_banner1-480.webp 480w, web-images/img28_election_banner1-960.webp 960w, web-images/img28_election_banner1-1818.webp 1818w" sizes="(max-width: 800px) 94vw, 1200px"><img loading="lazy" decoding="async" src="img28_election_banner1.jpg" alt="选举横幅 — 澳大校园水彩版" width="1818" height="639"></picture></div><p class="cap">澳大版 · University of Macau Campus · Watercolour</p></div>
+        <div><div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img29_election_banner2-480.webp 480w, web-images/img29_election_banner2-960.webp 960w, web-images/img29_election_banner2-1818.webp 1818w" sizes="(max-width: 800px) 94vw, 1200px"><img loading="lazy" decoding="async" src="img29_election_banner2.jpg" alt="选举横幅 — 古澳门版 I 插画" width="1818" height="639"></picture></div><p class="cap">古澳門版 I · Historical Macao · Illustration</p></div>
+        <div><div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img30_election_banner3-480.webp 480w, web-images/img30_election_banner3-960.webp 960w, web-images/img30_election_banner3-1818.webp 1818w" sizes="(max-width: 800px) 94vw, 1200px"><img loading="lazy" decoding="async" src="img30_election_banner3.jpg" alt="选举横幅 — 古澳门版 II 水彩" width="1818" height="639"></picture></div><p class="cap">古澳門版 II · Historical Macao · Watercolour</p></div>
       </div>
     </div>
 
@@ -590,9 +595,9 @@
       <p class="ds-en">Double-sided · Front &amp; Back · 2025</p>
       <p class="ds-body">双面印刷书签，正面呈现淡墨山水与深蓝水墨两种风格，背面含竞选声明、二维码及社交媒体信息，排版简洁，中英双语。</p>
       <div class="bk-pair">
-        <div><div class="img-nat"><img src="img31_bookmark1.jpg" alt="纪念书签 I — 淡墨封面"></div><p class="cap">书签 I · 淡墨山水</p></div>
-        <div><div class="img-nat"><img src="img32_bookmark2.jpg" alt="纪念书签 II — 深蓝水墨"></div><p class="cap">书签 II · 深蓝水墨</p></div>
-        <div><div class="img-nat"><img src="img33_bookmark_back.jpg" alt="纪念书签 — 背面设计"></div><p class="cap">背面设计 · Back Design</p></div>
+        <div><div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img31_bookmark1-480.webp 480w, web-images/img31_bookmark1-960.webp 960w, web-images/img31_bookmark1-1818.webp 1818w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img31_bookmark1.jpg" alt="纪念书签 I — 淡墨封面" width="1818" height="639"></picture></div><p class="cap">书签 I · 淡墨山水</p></div>
+        <div><div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img32_bookmark2-480.webp 480w, web-images/img32_bookmark2-960.webp 960w, web-images/img32_bookmark2-1818.webp 1818w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img32_bookmark2.jpg" alt="纪念书签 II — 深蓝水墨" width="1818" height="639"></picture></div><p class="cap">书签 II · 深蓝水墨</p></div>
+        <div><div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img33_bookmark_back-480.webp 480w, web-images/img33_bookmark_back-960.webp 960w, web-images/img33_bookmark_back-1818.webp 1818w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img33_bookmark_back.jpg" alt="纪念书签 — 背面设计" width="1818" height="639"></picture></div><p class="cap">背面设计 · Back Design</p></div>
       </div>
     </div>
 
@@ -603,14 +608,14 @@
       <h3 class="ds-title">UMPA 官方网站</h3>
       <p class="ds-en">Official Website · umpa.studio · NotionNext · Bilingual</p>
       <p class="ds-body">澳门大学研究生会官方数字平台，基于 NotionNext 构建，承载协会简介、往期刊物及中英双语通告，负责日常内容更新与全媒体矩阵管理，落实「三审三校」制度确保零失误。</p>
-      <div class="img-nat"><img src="img34_website.jpg" alt="umpa.studio 官方网站截图"></div>
+      <div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img34_website-480.webp 480w, web-images/img34_website-960.webp 960w, web-images/img34_website-2400.webp 2400w" sizes="(max-width: 800px) 94vw, 1200px"><img loading="lazy" decoding="async" src="img34_website.jpg" alt="umpa.studio 官方网站截图" width="3022" height="1648"></picture></div>
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-hero"><div class="img-nat"><img src="img35_fireworks.jpg" alt="澳门烟花"></div></div>
+  <div class="footer-hero"><div class="img-nat"><img loading="lazy" decoding="async" src="img35_fireworks.jpg" alt="澳门烟花" width="1620" height="1080"></div></div>
   <div class="footer-bar">
     <div class="f-name">丁齐儿</div>
     <div class="f-info">
@@ -670,18 +675,6 @@ document.querySelectorAll('.grid4>div,.stills2>div,.pair2>div,.bk-pair>div,.vi-b
     gridObs.observe(el);
   });
 
-// ── 图片懒加载淡入 ──
-const imgObs = new IntersectionObserver(entries => {
-  entries.forEach(en => {
-    if (en.isIntersecting) {
-      en.target.style.transition = 'opacity .6s ease';
-      en.target.style.opacity = '1';
-      imgObs.unobserve(en.target);
-    }
-  });
-}, {threshold:.05, rootMargin:'0px 0px 60px 0px'});
-document.querySelectorAll('.img-nat img:not(#hero .img-nat img)')
-  .forEach(img => { img.style.opacity='0'; imgObs.observe(img); });
 </script>
 </body>
 </html>
