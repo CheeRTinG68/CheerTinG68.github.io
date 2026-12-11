@@ -225,6 +225,9 @@
   :root{--muted:#aaa49b;}
   html{scroll-padding-top:78px;}
   .nav-name{text-decoration:none;white-space:nowrap;}
+  .scroll-ind{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:34px;height:38px;display:grid;justify-items:center;align-content:center;gap:5px;color:var(--gold);transition:opacity .2s;}
+  .scroll-ind-dot{width:5px;height:5px;border-radius:50%;background:currentColor;}
+  .scroll-ind-line{width:1px;height:19px;background:currentColor;}
   .nav-links a{font-size:12px;letter-spacing:.08em;white-space:nowrap;}
   a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px;}
   #index-sec{padding-top:64px;padding-bottom:64px;}
@@ -485,7 +488,8 @@
           const a=document.getElementById('note-arrow');
           const open=this.getAttribute('aria-expanded')==='true';
           this.setAttribute('aria-expanded',String(!open));
-          c.style.maxHeight=open?'0px':(c.scrollHeight+100)+'px';
+          if(open){c.style.maxHeight=c.scrollHeight+'px';requestAnimationFrame(()=>{c.style.maxHeight='0px';});}
+          else{c.style.maxHeight=c.scrollHeight+'px';c.addEventListener('transitionend',function settle(e){if(e.propertyName==='max-height'){c.removeEventListener('transitionend',settle);if(c.style.maxHeight!=='0px')c.style.maxHeight='none';}});}
           c.style.opacity=open?'0':'1';
           a.style.transform=open?'rotate(0deg)':'rotate(180deg)';
         " style="
@@ -612,8 +616,8 @@
       <p class="ds-en">XiaoHongShu Series · 专家介绍 &amp; 获奖名单</p>
       <p class="ds-body">为濠镜研究生论坛时代沙龙板块制作系列小红书推文，涵盖评审专家介绍及获奖名单公示，采用竖屏滚动排版，突出人物信息与活动结果，兼顾移动端阅读体验。</p>
       <div class="xhs-pair">
-        <div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img23_xhs_intro-480.webp 480w, web-images/img23_xhs_intro-960.webp 960w, web-images/img23_xhs_intro-2400.webp 2400w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img23_xhs_intro.jpg" alt="小红书推文 — 时代沙龙专家介绍" width="2484" height="3320"></picture></div><a class="fullsize-link" href="img23_xhs_intro.jpg" target="_blank" rel="noopener">查看高清原图 ↗</a>
-        <div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img24_xhs_awards-480.webp 480w, web-images/img24_xhs_awards-960.webp 960w, web-images/img24_xhs_awards-2400.webp 2400w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img24_xhs_awards.jpg" alt="小红书推文 — 获奖名单公示" width="2484" height="3320"></picture></div><a class="fullsize-link" href="img24_xhs_awards.jpg" target="_blank" rel="noopener">查看高清原图 ↗</a>
+        <div><div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img23_xhs_intro-480.webp 480w, web-images/img23_xhs_intro-960.webp 960w, web-images/img23_xhs_intro-2400.webp 2400w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img23_xhs_intro.jpg" alt="小红书推文 — 时代沙龙专家介绍" width="2484" height="3320"></picture></div><a class="fullsize-link" href="img23_xhs_intro.jpg" target="_blank" rel="noopener">查看高清原图 ↗</a></div>
+        <div><div class="img-nat"><picture style="display:contents"><source type="image/webp" srcset="web-images/img24_xhs_awards-480.webp 480w, web-images/img24_xhs_awards-960.webp 960w, web-images/img24_xhs_awards-2400.webp 2400w" sizes="(max-width: 800px) 94vw, 650px"><img loading="lazy" decoding="async" src="img24_xhs_awards.jpg" alt="小红书推文 — 获奖名单公示" width="2484" height="3320"></picture></div><a class="fullsize-link" href="img24_xhs_awards.jpg" target="_blank" rel="noopener">查看高清原图 ↗</a></div>
       </div>
     </div>
 
