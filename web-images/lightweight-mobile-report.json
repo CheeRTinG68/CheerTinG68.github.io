@@ -1,0 +1,317 @@
+{
+  "before_html_bytes": 964144,
+  "after_html_bytes": 331050,
+  "images": [
+    {
+      "file": "img01_cover_banner.jpg",
+      "preview_bytes": 9447,
+      "dimensions": [
+        285,
+        161
+      ],
+      "encoded_bytes": 12625
+    },
+    {
+      "file": "img03_avatar_illustration.png",
+      "preview_bytes": 5498,
+      "dimensions": [
+        157,
+        157
+      ],
+      "encoded_bytes": 7361
+    },
+    {
+      "file": "img02_sunset_river.jpg",
+      "preview_bytes": 5301,
+      "dimensions": [
+        158,
+        237
+      ],
+      "encoded_bytes": 7097
+    },
+    {
+      "file": "img05_luocha_still_mirror.jpg",
+      "preview_bytes": 4875,
+      "dimensions": [
+        231,
+        186
+      ],
+      "encoded_bytes": 6529
+    },
+    {
+      "file": "img06_luocha_still_sofa.jpg",
+      "preview_bytes": 6142,
+      "dimensions": [
+        202,
+        142
+      ],
+      "encoded_bytes": 8221
+    },
+    {
+      "file": "img07_band_portrait.jpg",
+      "preview_bytes": 5892,
+      "dimensions": [
+        264,
+        264
+      ],
+      "encoded_bytes": 7885
+    },
+    {
+      "file": "img04_concert_stage.jpg",
+      "preview_bytes": 5439,
+      "dimensions": [
+        300,
+        200
+      ],
+      "encoded_bytes": 7281
+    },
+    {
+      "file": "img08_tunnel_closeup.jpg",
+      "preview_bytes": 4947,
+      "dimensions": [
+        264,
+        146
+      ],
+      "encoded_bytes": 6625
+    },
+    {
+      "file": "img10_tunnel_wide.jpg",
+      "preview_bytes": 5036,
+      "dimensions": [
+        264,
+        146
+      ],
+      "encoded_bytes": 6745
+    },
+    {
+      "file": "img12_drone_light_wide.jpg",
+      "preview_bytes": 5146,
+      "dimensions": [
+        264,
+        176
+      ],
+      "encoded_bytes": 6893
+    },
+    {
+      "file": "img11_drone_light_closeup.jpg",
+      "preview_bytes": 5693,
+      "dimensions": [
+        231,
+        154
+      ],
+      "encoded_bytes": 7621
+    },
+    {
+      "file": "img13_china_post_street.jpg",
+      "preview_bytes": 5560,
+      "dimensions": [
+        139,
+        208
+      ],
+      "encoded_bytes": 7445
+    },
+    {
+      "file": "img14_snow_pavilion.jpg",
+      "preview_bytes": 5236,
+      "dimensions": [
+        205,
+        308
+      ],
+      "encoded_bytes": 7013
+    },
+    {
+      "file": "img15_tower_haze.jpg",
+      "preview_bytes": 6196,
+      "dimensions": [
+        180,
+        270
+      ],
+      "encoded_bytes": 8293
+    },
+    {
+      "file": "img16_swans.jpg",
+      "preview_bytes": 4603,
+      "dimensions": [
+        139,
+        208
+      ],
+      "encoded_bytes": 6169
+    },
+    {
+      "file": "img17_poster_vertical.jpg",
+      "preview_bytes": 5536,
+      "dimensions": [
+        147,
+        207
+      ],
+      "encoded_bytes": 7413
+    },
+    {
+      "file": "img17b_poster_swiss.jpg",
+      "preview_bytes": 5716,
+      "dimensions": [
+        168,
+        237
+      ],
+      "encoded_bytes": 7653
+    },
+    {
+      "file": "img18_poster_situ_A.jpg",
+      "preview_bytes": 5244,
+      "dimensions": [
+        179,
+        236
+      ],
+      "encoded_bytes": 7021
+    },
+    {
+      "file": "img19_poster_situ_B.jpg",
+      "preview_bytes": 4940,
+      "dimensions": [
+        179,
+        236
+      ],
+      "encoded_bytes": 6617
+    },
+    {
+      "file": "img20_event_banner.png",
+      "preview_bytes": 4783,
+      "dimensions": [
+        231,
+        124
+      ],
+      "encoded_bytes": 6409
+    },
+    {
+      "file": "img21_handbook_cover.jpg",
+      "preview_bytes": 5645,
+      "dimensions": [
+        263,
+        148
+      ],
+      "encoded_bytes": 7557
+    },
+    {
+      "file": "img22_handbook_interior.jpg",
+      "preview_bytes": 5177,
+      "dimensions": [
+        231,
+        130
+      ],
+      "encoded_bytes": 6933
+    },
+    {
+      "file": "img23_xhs_intro.jpg",
+      "preview_bytes": 5560,
+      "dimensions": [
+        178,
+        238
+      ],
+      "encoded_bytes": 7445
+    },
+    {
+      "file": "img24_xhs_awards.jpg",
+      "preview_bytes": 4567,
+      "dimensions": [
+        178,
+        238
+      ],
+      "encoded_bytes": 6121
+    },
+    {
+      "file": "img25_logo.jpg",
+      "preview_bytes": 5493,
+      "dimensions": [
+        203,
+        187
+      ],
+      "encoded_bytes": 7353
+    },
+    {
+      "file": "img26_ppt_bg.jpg",
+      "preview_bytes": 4234,
+      "dimensions": [
+        300,
+        169
+      ],
+      "encoded_bytes": 5677
+    },
+    {
+      "file": "img27_calligraphy.jpeg",
+      "kept_seal": true,
+      "encoded_bytes": 24633
+    },
+    {
+      "file": "img28_election_banner1.jpg",
+      "preview_bytes": 5375,
+      "dimensions": [
+        264,
+        92
+      ],
+      "encoded_bytes": 7197
+    },
+    {
+      "file": "img29_election_banner2.jpg",
+      "preview_bytes": 5598,
+      "dimensions": [
+        264,
+        92
+      ],
+      "encoded_bytes": 7493
+    },
+    {
+      "file": "img30_election_banner3.jpg",
+      "preview_bytes": 6018,
+      "dimensions": [
+        264,
+        92
+      ],
+      "encoded_bytes": 8053
+    },
+    {
+      "file": "img31_bookmark1.jpg",
+      "preview_bytes": 5502,
+      "dimensions": [
+        300,
+        105
+      ],
+      "encoded_bytes": 7365
+    },
+    {
+      "file": "img32_bookmark2.jpg",
+      "preview_bytes": 4656,
+      "dimensions": [
+        264,
+        92
+      ],
+      "encoded_bytes": 6237
+    },
+    {
+      "file": "img33_bookmark_back.jpg",
+      "preview_bytes": 4761,
+      "dimensions": [
+        264,
+        92
+      ],
+      "encoded_bytes": 6377
+    },
+    {
+      "file": "img34_website.jpg",
+      "preview_bytes": 4497,
+      "dimensions": [
+        300,
+        164
+      ],
+      "encoded_bytes": 6025
+    },
+    {
+      "file": "img35_fireworks.jpg",
+      "preview_bytes": 4511,
+      "dimensions": [
+        231,
+        154
+      ],
+      "encoded_bytes": 6045
+    }
+  ]
+}
