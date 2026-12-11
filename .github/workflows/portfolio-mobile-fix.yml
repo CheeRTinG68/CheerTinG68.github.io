@@ -1,0 +1,115 @@
+name: Mobile image compatibility checks
+on:
+  push:
+    branches: [portfolio-mobile-fix-20261211]
+    paths: ['.github/workflows/portfolio-mobile-fix.yml']
+permissions:
+  contents: write
+jobs:
+  mobile-compat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Build mobile JPEG or PNG image alternatives
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageOps, ImageCms
+          from pathlib import Path
+          from io import BytesIO
+          import re, json
+          p = Path('index.html')
+          html = p.read_text(encoding='utf-8')
+          report = []
+          out = Path('web-images/mobile')
+          out.mkdir(parents=True,exist_ok=True)
+          def convert(m):
+              picture = m.group()
+              name = re.search(r'<img\b[^>]*\bsrc="([^"]+)"',picture).group(1)
+              path = Path(name)
+              with Image.open(path) as raw:
+                  im = ImageOps.exif_transpose(raw)
+                  alpha = 'A' in im.getbands() or 'transparency' in im.info
+                  im = im.convert('RGBA' if alpha else 'RGB')
+                  if alpha and im.getchannel('A').getextrema() == (255,255):
+                      im = im.convert('RGB')
+                      alpha = False
+                  profile = im.info.get('icc_profile')
+                  if profile:
+                      try:
+                          a = im.getchannel('A') if alpha else None
+                          im = ImageCms.profileToProfile(im.convert('RGB'),BytesIO(profile),ImageCms.createProfile('sRGB'),outputMode='RGB')
+                          if a is not None: im.putalpha(a)
+                      except Exception:
+                          pass
+                  w,h = im.size
+                  small = name.startswith(('img03_','img27_'))
+                  widths = sorted(set(min(w,x) for x in ([320,480] if small else [480,960,1280])))
+                  variants = []
+                  ext = 'png' if alpha else 'jpg'
+                  for ww in widths:
+                      hh = max(1,round(h*ww/w))
+                      pic = im if (ww,hh)==(w,h) else im.resize((ww,hh),Image.Resampling.LANCZOS)
+                      dest = out / (path.stem+'-'+str(ww)+'.'+ext)
+                      if alpha:
+                          pic.save(dest,'PNG',optimize=True)
+                      else:
+                          pic.save(dest,'JPEG',quality=85,optimize=True,progressive=True,subsampling=0 if name.startswith(('img17','img20','img21','img22','img23','img24')) else 2)
+                      with Image.open(dest) as check:
+                          check.verify()
+                      variants.append((ww,str(dest),dest.stat().st_size))
+              srcset = ', '.join(f'{f} {ww}w' for ww,f,_ in variants)
+              sizes = '160px' if small else '100vw' if name.startswith('img01_') else '94vw'
+              mime = 'image/png' if alpha else 'image/jpeg'
+              source = f'<source media="(max-width: 900px)" type="{mime}" srcset="{srcset}" sizes="{sizes}">'
+              report.append({'original':name,'format':ext,'variants':variants})
+              return picture.replace('<picture>','<picture>'+source,1)
+          result = re.sub(r'<picture>.*?</picture>',convert,html,flags=re.S)
+          assert len(report)==27
+          assert len(re.findall(r'<img\b',result))==35
+          assert re.findall(r'<img\b[^>]*\bsrc="([^"]+)"',result)==re.findall(r'<img\b[^>]*\bsrc="([^"]+)"',html)
+          for x in re.findall(r'web-images/[\w./-]+\.(?:webp|jpg|png)',result):
+              assert Path(x).is_file(), x
+          assert 'display:contents' not in result
+          p.write_text(result,encoding='utf-8')
+          Path('web-images/mobile/report.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+          print('Mobile variants:',sum(len(x['variants']) for x in report))
+          PY
+      - name: Commit mobile alternatives
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html web-images/mobile
+          git commit -m "Add JPEG and PNG variants for mobile browsers"
+          git push origin HEAD:portfolio-mobile-fix-20261211
+      - name: Install mobile browser test
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium webkit
+      - name: Test scrolling and image decoding on mobile browser engines
+        run: |
+          python -m http.server 8000 >/tmp/portfolio-http.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              for browser_type,device in [(p.chromium,'Pixel 7'),(p.webkit,'iPhone 13')]:
+                  browser = browser_type.launch(headless=True)
+                  page = browser.new_page(**p.devices[device])
+                  page.route('https://player.bilibili.com/**',lambda route: route.abort())
+                  page.goto('http://127.0.0.1:8000/',wait_until='domcontentloaded')
+                  images = page.locator('img')
+                  assert images.count()==35
+                  for i in range(images.count()):
+                      img = images.nth(i)
+                      img.scroll_into_view_if_needed()
+                      img.evaluate("(img) => new Promise((resolve,reject)=>{if(img.complete&&img.naturalWidth)return resolve(); const timer=setTimeout(()=>reject(new Error('Image failed: '+img.src)),15000); img.addEventListener('load',()=>{clearTimeout(timer);resolve()},{once:true});})")
+                      assert img.evaluate("(img)=>img.naturalWidth>0 && img.getBoundingClientRect().width>0 && getComputedStyle(img).visibility==='visible'")
+                      assert img.evaluate("(img)=>{for(let e=img;e;e=e.parentElement){if(Number(getComputedStyle(e).opacity)===0)return false}return true}")
+                  assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2")
+                  print(device,': all 35 images decoded and visible')
+                  browser.close()
+          PY
