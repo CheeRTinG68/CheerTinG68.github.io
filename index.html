@@ -6,7 +6,7 @@
 <title>丁齐儿 Qier Ding · Portfolio 2026</title>
 <meta name="description" content="丁齐儿个人作品集：影像创作、摄影、平面设计、视觉识别与新媒体运营。澳门大学教育行政管理硕士，传媒与管理复合背景。">
 <meta name="theme-color" content="#0c0c0c">
-<meta name="portfolio-build" content="jinling-film-20261212">
+<meta name="portfolio-build" content="jinling-poster-mobile-20261212">
 <style>
   :root{
     --gold:#C9A96E;--gold-dim:rgba(201,169,110,.22);
@@ -321,6 +321,13 @@
   .film-play-icon{display:grid;place-items:center;width:58px;height:58px;border:1px solid var(--gold);border-radius:50%;font-size:23px;}
   .film-play:hover{background:#1d1a15;}
   @media(max-width:900px),(pointer:coarse){nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0c0c0c;}.cursor-glow{display:none;}}
+  .jinling-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start;margin-top:24px;}
+  .jinling-layout.poster-ready{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);}
+  .jinling-poster{margin:0;min-width:0;}
+  .jinling-poster[hidden]{display:none!important;}
+  .jinling-poster img{display:block;width:100%;height:auto;max-width:480px;margin:auto;border:1px solid rgba(201,169,110,.25);}
+  .jinling-player{margin-top:0!important;}
+  @media(max-width:900px),(pointer:coarse){.jinling-layout.poster-ready{grid-template-columns:minmax(0,1fr);gap:18px;}.jinling-poster{grid-row:1;}.jinling-poster img{max-width:440px;}}
 </style>
 <noscript><style>.reveal,.reveal-left,.reveal-right,.stagger>*{opacity:1!important;transform:none!important;}</style></noscript>
 
@@ -422,6 +429,7 @@
       <h3 class="wk-title">金陵来信</h3>
       <div class="wk-en">A Letter from Jinling</div>
       <div class="wk-role">编剧 / 导演 / AIGC视觉创作 · Writer / Director / AIGC Visual Creation</div>
+      <div class="jinling-layout"><div class="jinling-film-info">
       <div class="jinling-player" style="position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(201,169,110,.25);margin:24px 0 12px;background:#171511;">
         <button type="button" class="film-play jinling-play" data-title="金陵来信 · A Letter from Jinling" data-video="https://player.bilibili.com/player.html?bvid=BV1vSCoz7EfD&amp;page=1&amp;high_quality=1&amp;danmaku=0" aria-label="播放《金陵来信》完整影片">
           <img src="https://i0.hdslb.com/bfs/archive/4c517371ad0bf77a74f1b6c5eeb9a52f45bdb307.jpg" alt="《金陵来信》正式电影海报" width="1648" height="928" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;" onerror="this.hidden=true;this.style.display='none';">
@@ -436,6 +444,12 @@
       <p class="wk-body" lang="en" style="max-width:780px;margin-top:12px;">An unsent letter from the Ming dynasty leads a young woman through present-day Nanjing, where memories of home and the possibilities of departure meet. The film explores AI-assisted visual storytelling and the digital interpretation of cultural heritage.</p>
       <div class="about-tags" style="margin-top:20px;"><span class="tag">AIGC</span><span class="tag">影视编导 · Film Direction</span><span class="tag">文化传播 · Cultural Communication</span><span class="tag">数字内容创作 · Digital Content</span></div>
       <p class="cap" style="margin-top:16px;">本片为AIGC艺术创作，历史人物及书信情节均为虚构，部分历史、城市及传统工艺场景为艺术化演绎。</p>
+      </div>
+      <figure class="jinling-poster" hidden>
+        <a href="jinling-poster.webp" target="_blank" rel="noopener noreferrer" aria-label="查看《金陵来信》竖版电影海报"><img src="jinling-poster.webp" width="720" height="960" loading="eager" decoding="async" alt="《金陵来信》竖版电影海报：女主读信、南京古城与玄武湖暮色" onload="this.closest('figure').hidden=false;this.closest('.jinling-layout').classList.add('poster-ready')" onerror="this.closest('figure').hidden=true"></a>
+        <figcaption class="cap">电影海报 · Film Poster</figcaption>
+      </figure>
+      </div>
     </article>
     <hr class="divider">
 
@@ -794,7 +808,7 @@ if (!mobileView && !reducedMotion && 'IntersectionObserver' in window) {
   const imgs=Array.from(document.querySelectorAll('img[data-original]:not(.seal-artwork)'));
   const mobile=window.matchMedia('(max-width:900px),(pointer:coarse)').matches;
   const active=new Map(), done=new Set(), failed=new Map(), objectUrls=new Map();
-  const maxConcurrent=mobile?1:2;
+  const maxConcurrent=2;
   const previews=new Map(imgs.map(img=>[img,img.getAttribute('src')]));
   let queued=false;
   function variants(str){return str.split(',').map(s=>s.trim().split(/\s+/)).map(([url,w])=>({url,w:parseInt(w)||0})).sort((a,b)=>a.w-b.w);}
@@ -838,8 +852,8 @@ if (!mobileView && !reducedMotion && 'IntersectionObserver' in window) {
   function pump(){
     queued=false;
     if(document.hidden)return;
-    for(const [img,ctl] of active)if(!nearby(img,innerHeight))ctl.abort();
-    const next=imgs.filter(img=>!active.has(img)&&!done.has(img)&&(failed.get(img)||0)<Date.now()&&nearby(img,mobile?180:600)).sort((a,b)=>rank(a)-rank(b));
+    for(const [img,ctl] of active)if(!nearby(img,Math.max(innerHeight*2,900)))ctl.abort();
+    const next=imgs.filter(img=>!active.has(img)&&!done.has(img)&&(failed.get(img)||0)<Date.now()&&nearby(img,mobile?420:600)).sort((a,b)=>rank(a)-rank(b));
     while(active.size<maxConcurrent&&next.length)upgrade(next.shift());
   }
   function schedule(){if(!queued){queued=true;requestAnimationFrame(pump);}}
