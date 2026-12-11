@@ -45,13 +45,13 @@ jobs:
                           im=ImageCms.profileToProfile(im.convert('RGB'),BytesIO(profile),ImageCms.createProfile('sRGB'),outputMode='RGB')
                           if a is not None: im.putalpha(a)
                       except Exception: pass
-                  im.thumbnail((480,640),Image.Resampling.LANCZOS)
+                  im.thumbnail((400,560),Image.Resampling.LANCZOS)
                   buf=BytesIO()
                   if alpha:
                       im.quantize(colors=128,method=Image.Quantize.FASTOCTREE).save(buf,'PNG',optimize=True)
                       mime='image/png'
                   else:
-                      im.save(buf,'JPEG',quality=70,optimize=True)
+                      im.save(buf,'JPEG',quality=65,optimize=True)
                       mime='image/jpeg'
               data=buf.getvalue()
               with Image.open(BytesIO(data)) as test: test.verify()
@@ -101,6 +101,8 @@ jobs:
                 active.delete(img);
                 if(ok){
                   img.addEventListener('error',()=>{img.src=previews.get(img);},{once:true});
+                  img.style.backgroundImage='url("'+previews.get(img)+'")';
+                  img.style.backgroundSize='100% 100%';
                   img.src=url;
                   done.add(img);
                 } else {
@@ -174,7 +176,7 @@ jobs:
                       for i in range(35):
                           img=images.nth(i)
                           img.scroll_into_view_if_needed()
-                          img.evaluate("(el)=>el.decode()")
+                          img.evaluate("""async (el)=>{for(let n=0;n<8;n++){try{await el.decode();if(el.naturalWidth>0)return;}catch(e){}await new Promise(r=>setTimeout(r,250));}throw new Error(\x27Image did not decode: \x27+el.dataset.original);}""")
                           assert img.evaluate("(el)=>el.naturalWidth>0&&el.getBoundingClientRect().width>0&&[...function*(e){while(e){yield e;e=e.parentElement}}(el)].every(e=>Number(getComputedStyle(e).opacity)>0)")
                       if blocked:
                           assert page.locator('img[src^="data:image/"]').count()==35
