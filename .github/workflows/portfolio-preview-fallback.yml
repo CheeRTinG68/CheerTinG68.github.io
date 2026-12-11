@@ -1,0 +1,191 @@
+name: Make portfolio images resilient to slow networks
+on:
+  push:
+    branches: [portfolio-preview-fallback-20261211]
+    paths: ['.github/workflows/portfolio-preview-fallback.yml']
+permissions:
+  contents: write
+jobs:
+  build-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - name: Embed previews and progressively enhance image quality
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageOps, ImageCms
+          from pathlib import Path
+          from io import BytesIO
+          import base64, json, re, html
+          page=Path('index.html')
+          original=page.read_text(encoding='utf-8')
+          text=original
+          mobile={x['original']:x['variants'] for x in json.loads(Path('web-images/mobile/report.json').read_text())}
+          report=[]
+          def convert(m):
+              block=m.group()
+              tag=re.search(r'<img\b[^>]*>',block,re.S).group()
+              name=re.search(r'\bsrc="([^"]+)"',tag).group(1)
+              with Image.open(name) as raw:
+                  im=ImageOps.exif_transpose(raw)
+                  alpha='A' in im.getbands() or 'transparency' in im.info
+                  profile=im.info.get('icc_profile')
+                  im=im.convert('RGBA' if alpha else 'RGB')
+                  if alpha and im.getchannel('A').getextrema()==(255,255):
+                      alpha=False
+                      im=im.convert('RGB')
+                  if profile:
+                      try:
+                          a=im.getchannel('A') if alpha else None
+                          im=ImageCms.profileToProfile(im.convert('RGB'),BytesIO(profile),ImageCms.createProfile('sRGB'),outputMode='RGB')
+                          if a is not None: im.putalpha(a)
+                      except Exception: pass
+                  im.thumbnail((480,640),Image.Resampling.LANCZOS)
+                  buf=BytesIO()
+                  if alpha:
+                      im.quantize(colors=128,method=Image.Quantize.FASTOCTREE).save(buf,'PNG',optimize=True)
+                      mime='image/png'
+                  else:
+                      im.save(buf,'JPEG',quality=70,optimize=True)
+                      mime='image/jpeg'
+              data=buf.getvalue()
+              with Image.open(BytesIO(data)) as test: test.verify()
+              preview='data:'+mime+';base64,'+base64.b64encode(data).decode()
+              webp=re.search(r'type="image/webp"\s+srcset="([^"]+)"',block)
+              candidates=webp.group(1) if webp else name+' '+re.search(r'\bwidth="(\d+)"',tag).group(1)+'w'
+              mobile_set=', '.join(f'{f} {w}w' for w,f,_ in mobile[name]) if name in mobile else candidates
+              tag=re.sub(r'\bloading="[^"]+"\s*','',tag)
+              tag=re.sub(r'\bdecoding="[^"]+"\s*','',tag)
+              tag=re.sub(r'\bfetchpriority="[^"]+"\s*','',tag)
+              tag=tag.replace('src="'+name+'"','src="'+preview+'" data-original="'+name+'" data-mobile="'+html.escape(mobile_set,quote=True)+'" data-desktop="'+html.escape(candidates,quote=True)+'" loading="eager" decoding="auto"')
+              report.append({'file':name,'preview_bytes':len(data),'preview_dimensions':im.size})
+              return tag
+          text=re.sub(r'<picture>.*?</picture>|<img\b[^>]*>',convert,text,flags=re.S)
+          # Remove previous network-error logic and lazy-scroll loader.
+          text=re.sub(r'<script>\s*/\* Capture errors before image elements are parsed\.[\s\S]*?</script>','',text,count=1)
+          text=re.sub(r'// Native lazy loading remains enabled[\s\S]*?(?=</script>)','',text,count=1)
+          loader=r'''
+          // Every image starts with a real, embedded preview. Never replace it
+          // until a larger network image has actually loaded and decoded.
+          (function(){
+            const imgs=Array.from(document.querySelectorAll('img[data-original]'));
+            const active=new Set(), done=new Set(), attempts=new Map(), retryAt=new Map();
+            const previews=new Map(imgs.map(img=>[img,img.getAttribute('src')]));
+            let scheduled=false;
+            function variants(value){
+              return value.split(',').map(s=>s.trim().split(/\s+/)).map(([url,w])=>({url,w:parseInt(w)||0})).sort((a,b)=>a.w-b.w);
+            }
+            function upgrade(img){
+              active.add(img);
+              const mobile=window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+              const list=variants(mobile?img.dataset.mobile:img.dataset.desktop);
+              const wanted=Math.ceil(img.getBoundingClientRect().width*Math.min(window.devicePixelRatio||1,mobile?1.6:2));
+              const chosen=list.find(x=>x.w>=wanted)||list[list.length-1];
+              const alt=variants(img.dataset.mobile)[0];
+              const attempt=attempts.get(img)||0;
+              attempts.set(img,attempt+1);
+              const url=(attempt===0?chosen:alt||chosen).url;
+              const probe=new Image();
+              let finished=false;
+              const timeout=setTimeout(()=>finish(false),10000);
+              function finish(ok){
+                if(finished)return;
+                finished=true;
+                clearTimeout(timeout);
+                probe.onload=probe.onerror=null;
+                active.delete(img);
+                if(ok){
+                  img.addEventListener('error',()=>{img.src=previews.get(img);},{once:true});
+                  img.src=url;
+                  done.add(img);
+                } else {
+                  retryAt.set(img,Date.now()+1500);
+                  if(attempt>=1)done.add(img);
+                  else setTimeout(schedule,1600);
+                }
+                schedule();
+              }
+              probe.onload=()=>{
+                if(probe.decode)probe.decode().then(()=>finish(true),()=>finish(false));
+                else finish(probe.naturalWidth>0);
+              };
+              probe.onerror=()=>finish(false);
+              probe.src=url;
+            }
+            function pump(){
+              scheduled=false;
+              if(document.hidden)return;
+              const near=imgs.filter(img=>{
+                if(done.has(img)||active.has(img)||(retryAt.get(img)||0)>Date.now())return false;
+                const r=img.getBoundingClientRect();
+                return r.top<window.innerHeight+900&&r.bottom>-400;
+              }).sort((a,b)=>Math.abs(a.getBoundingClientRect().top)-Math.abs(b.getBoundingClientRect().top));
+              while(active.size<3&&near.length)upgrade(near.shift());
+            }
+            function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(pump);}}
+            window.addEventListener('scroll',schedule,{passive:true});
+            window.addEventListener('resize',schedule);
+            window.addEventListener('pageshow',schedule);
+            document.addEventListener('visibilitychange',schedule);
+            window.addEventListener('online',()=>{done.clear();attempts.clear();retryAt.clear();schedule();});
+            schedule();
+          })();
+          '''
+          text=text.replace('</script>\n</body>',loader+'\n</script>\n</body>',1)
+          text=text.replace('<meta name="theme-color" content="#0c0c0c">','<meta name="theme-color" content="#0c0c0c">\n<meta name="portfolio-build" content="embedded-previews-20261211">')
+          assert len(report)==35
+          assert len(re.findall(r'<img\b',text))==35
+          assert len(re.findall(r'<img\b[^>]*\bsrc="data:image/',text))==35
+          assert re.findall(r'<img\b[^>]*\bsrc="([^"]+)"',original)==re.findall(r'<img\b[^>]*\bdata-original="([^"]+)"',text)
+          assert re.findall(r'<a\b[^>]*href="([^"]+)"',original)==re.findall(r'<a\b[^>]*href="([^"]+)"',text)
+          assert 'Native lazy loading remains enabled' not in text
+          for path in re.findall(r'web-images/[\w./-]+\.(?:webp|jpg|png)',text):
+              assert Path(path).is_file(),path
+          page.write_text(text,encoding='utf-8')
+          summary={'images':report,'inline_preview_bytes':sum(x['preview_bytes'] for x in report),'html_bytes':page.stat().st_size}
+          Path('web-images/embedded-preview-report.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
+          print('Embedded previews:',len(report),'bytes:',summary['inline_preview_bytes'],'HTML bytes:',summary['html_bytes'])
+          PY
+      - name: Install mobile browsers
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium webkit
+      - name: Test all previews even if image requests fail
+        run: |
+          python -m http.server 8000 >/tmp/portfolio-http.log 2>&1 &
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              for kind,device in [(p.webkit,'iPhone 13'),(p.chromium,'Pixel 7')]:
+                  browser=kind.launch(headless=True)
+                  for blocked in [True,False]:
+                      page=browser.new_page(**p.devices[device])
+                      page.route('https://player.bilibili.com/**',lambda route:route.abort())
+                      if blocked:
+                          page.route('**/*',lambda route:route.abort() if route.request.resource_type=='image' and not route.request.url.startswith('data:') else route.continue_())
+                      page.goto('http://127.0.0.1:8000/',wait_until='domcontentloaded')
+                      images=page.locator('img')
+                      assert images.count()==35
+                      for i in range(35):
+                          img=images.nth(i)
+                          img.scroll_into_view_if_needed()
+                          img.evaluate("(el)=>el.decode()")
+                          assert img.evaluate("(el)=>el.naturalWidth>0&&el.getBoundingClientRect().width>0&&[...function*(e){while(e){yield e;e=e.parentElement}}(el)].every(e=>Number(getComputedStyle(e).opacity)>0)")
+                      if blocked:
+                          assert page.locator('img[src^="data:image/"]').count()==35
+                      print(device,'blocked network' if blocked else 'normal network',': all 35 images visible')
+                      page.close()
+                  browser.close()
+          PY
+      - name: Commit tested fallback to optimization branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html web-images/embedded-preview-report.json
+          git commit -m "Embed image previews and upgrade only after successful downloads"
+          git push origin HEAD:portfolio-preview-fallback-20261211
