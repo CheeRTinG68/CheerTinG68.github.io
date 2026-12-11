@@ -1,0 +1,539 @@
+[
+  {
+    "original": "img01_cover_banner.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img01_cover_banner-480.jpg",
+        49069
+      ],
+      [
+        960,
+        "web-images/mobile/img01_cover_banner-960.jpg",
+        184613
+      ],
+      [
+        1280,
+        "web-images/mobile/img01_cover_banner-1280.jpg",
+        306471
+      ]
+    ]
+  },
+  {
+    "original": "img03_avatar_illustration.png",
+    "format": "png",
+    "variants": [
+      [
+        320,
+        "web-images/mobile/img03_avatar_illustration-320.png",
+        139464
+      ],
+      [
+        480,
+        "web-images/mobile/img03_avatar_illustration-480.png",
+        287971
+      ]
+    ]
+  },
+  {
+    "original": "img10_tunnel_wide.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img10_tunnel_wide-480.jpg",
+        21017
+      ],
+      [
+        960,
+        "web-images/mobile/img10_tunnel_wide-960.jpg",
+        60555
+      ],
+      [
+        1125,
+        "web-images/mobile/img10_tunnel_wide-1125.jpg",
+        62436
+      ]
+    ]
+  },
+  {
+    "original": "img11_drone_light_closeup.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img11_drone_light_closeup-480.jpg",
+        34246
+      ],
+      [
+        960,
+        "web-images/mobile/img11_drone_light_closeup-960.jpg",
+        108818
+      ],
+      [
+        1280,
+        "web-images/mobile/img11_drone_light_closeup-1280.jpg",
+        172359
+      ]
+    ]
+  },
+  {
+    "original": "img13_china_post_street.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img13_china_post_street-480.jpg",
+        111094
+      ],
+      [
+        720,
+        "web-images/mobile/img13_china_post_street-720.jpg",
+        211660
+      ]
+    ]
+  },
+  {
+    "original": "img14_snow_pavilion.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img14_snow_pavilion-480.jpg",
+        45574
+      ],
+      [
+        720,
+        "web-images/mobile/img14_snow_pavilion-720.jpg",
+        90747
+      ]
+    ]
+  },
+  {
+    "original": "img15_tower_haze.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img15_tower_haze-480.jpg",
+        52993
+      ],
+      [
+        720,
+        "web-images/mobile/img15_tower_haze-720.jpg",
+        96847
+      ]
+    ]
+  },
+  {
+    "original": "img16_swans.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img16_swans-480.jpg",
+        75163
+      ],
+      [
+        720,
+        "web-images/mobile/img16_swans-720.jpg",
+        139928
+      ]
+    ]
+  },
+  {
+    "original": "img17_poster_vertical.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img17_poster_vertical-480.jpg",
+        127720
+      ],
+      [
+        960,
+        "web-images/mobile/img17_poster_vertical-960.jpg",
+        444493
+      ],
+      [
+        1280,
+        "web-images/mobile/img17_poster_vertical-1280.jpg",
+        732513
+      ]
+    ]
+  },
+  {
+    "original": "img17b_poster_swiss.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img17b_poster_swiss-480.jpg",
+        81664
+      ],
+      [
+        960,
+        "web-images/mobile/img17b_poster_swiss-960.jpg",
+        301902
+      ],
+      [
+        1280,
+        "web-images/mobile/img17b_poster_swiss-1280.jpg",
+        553731
+      ]
+    ]
+  },
+  {
+    "original": "img18_poster_situ_A.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img18_poster_situ_A-480.jpg",
+        72019
+      ],
+      [
+        960,
+        "web-images/mobile/img18_poster_situ_A-960.jpg",
+        252397
+      ],
+      [
+        1170,
+        "web-images/mobile/img18_poster_situ_A-1170.jpg",
+        355404
+      ]
+    ]
+  },
+  {
+    "original": "img19_poster_situ_B.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img19_poster_situ_B-480.jpg",
+        68035
+      ],
+      [
+        960,
+        "web-images/mobile/img19_poster_situ_B-960.jpg",
+        236880
+      ],
+      [
+        1170,
+        "web-images/mobile/img19_poster_situ_B-1170.jpg",
+        334473
+      ]
+    ]
+  },
+  {
+    "original": "img20_event_banner.png",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img20_event_banner-480.jpg",
+        45248
+      ],
+      [
+        960,
+        "web-images/mobile/img20_event_banner-960.jpg",
+        160444
+      ],
+      [
+        1280,
+        "web-images/mobile/img20_event_banner-1280.jpg",
+        268051
+      ]
+    ]
+  },
+  {
+    "original": "img21_handbook_cover.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img21_handbook_cover-480.jpg",
+        39821
+      ],
+      [
+        960,
+        "web-images/mobile/img21_handbook_cover-960.jpg",
+        145509
+      ],
+      [
+        1280,
+        "web-images/mobile/img21_handbook_cover-1280.jpg",
+        243274
+      ]
+    ]
+  },
+  {
+    "original": "img22_handbook_interior.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img22_handbook_interior-480.jpg",
+        39660
+      ],
+      [
+        960,
+        "web-images/mobile/img22_handbook_interior-960.jpg",
+        135928
+      ],
+      [
+        1280,
+        "web-images/mobile/img22_handbook_interior-1280.jpg",
+        214347
+      ]
+    ]
+  },
+  {
+    "original": "img23_xhs_intro.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img23_xhs_intro-480.jpg",
+        102499
+      ],
+      [
+        960,
+        "web-images/mobile/img23_xhs_intro-960.jpg",
+        280112
+      ],
+      [
+        1280,
+        "web-images/mobile/img23_xhs_intro-1280.jpg",
+        411760
+      ]
+    ]
+  },
+  {
+    "original": "img24_xhs_awards.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img24_xhs_awards-480.jpg",
+        58423
+      ],
+      [
+        960,
+        "web-images/mobile/img24_xhs_awards-960.jpg",
+        161929
+      ],
+      [
+        1280,
+        "web-images/mobile/img24_xhs_awards-1280.jpg",
+        240323
+      ]
+    ]
+  },
+  {
+    "original": "img25_logo.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img25_logo-480.jpg",
+        40570
+      ],
+      [
+        960,
+        "web-images/mobile/img25_logo-960.jpg",
+        130639
+      ],
+      [
+        1280,
+        "web-images/mobile/img25_logo-1280.jpg",
+        207389
+      ]
+    ]
+  },
+  {
+    "original": "img26_ppt_bg.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img26_ppt_bg-480.jpg",
+        14067
+      ],
+      [
+        960,
+        "web-images/mobile/img26_ppt_bg-960.jpg",
+        51114
+      ],
+      [
+        1280,
+        "web-images/mobile/img26_ppt_bg-1280.jpg",
+        87345
+      ]
+    ]
+  },
+  {
+    "original": "img27_calligraphy.jpeg",
+    "format": "jpg",
+    "variants": [
+      [
+        320,
+        "web-images/mobile/img27_calligraphy-320.jpg",
+        17966
+      ],
+      [
+        480,
+        "web-images/mobile/img27_calligraphy-480.jpg",
+        34507
+      ]
+    ]
+  },
+  {
+    "original": "img28_election_banner1.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img28_election_banner1-480.jpg",
+        23052
+      ],
+      [
+        960,
+        "web-images/mobile/img28_election_banner1-960.jpg",
+        78556
+      ],
+      [
+        1280,
+        "web-images/mobile/img28_election_banner1-1280.jpg",
+        134238
+      ]
+    ]
+  },
+  {
+    "original": "img29_election_banner2.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img29_election_banner2-480.jpg",
+        23947
+      ],
+      [
+        960,
+        "web-images/mobile/img29_election_banner2-960.jpg",
+        84138
+      ],
+      [
+        1280,
+        "web-images/mobile/img29_election_banner2-1280.jpg",
+        147414
+      ]
+    ]
+  },
+  {
+    "original": "img30_election_banner3.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img30_election_banner3-480.jpg",
+        26498
+      ],
+      [
+        960,
+        "web-images/mobile/img30_election_banner3-960.jpg",
+        95022
+      ],
+      [
+        1280,
+        "web-images/mobile/img30_election_banner3-1280.jpg",
+        165421
+      ]
+    ]
+  },
+  {
+    "original": "img31_bookmark1.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img31_bookmark1-480.jpg",
+        16341
+      ],
+      [
+        960,
+        "web-images/mobile/img31_bookmark1-960.jpg",
+        48937
+      ],
+      [
+        1280,
+        "web-images/mobile/img31_bookmark1-1280.jpg",
+        78204
+      ]
+    ]
+  },
+  {
+    "original": "img32_bookmark2.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img32_bookmark2-480.jpg",
+        19012
+      ],
+      [
+        960,
+        "web-images/mobile/img32_bookmark2-960.jpg",
+        60589
+      ],
+      [
+        1280,
+        "web-images/mobile/img32_bookmark2-1280.jpg",
+        97786
+      ]
+    ]
+  },
+  {
+    "original": "img33_bookmark_back.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img33_bookmark_back-480.jpg",
+        19255
+      ],
+      [
+        960,
+        "web-images/mobile/img33_bookmark_back-960.jpg",
+        57500
+      ],
+      [
+        1280,
+        "web-images/mobile/img33_bookmark_back-1280.jpg",
+        88597
+      ]
+    ]
+  },
+  {
+    "original": "img34_website.jpg",
+    "format": "jpg",
+    "variants": [
+      [
+        480,
+        "web-images/mobile/img34_website-480.jpg",
+        11520
+      ],
+      [
+        960,
+        "web-images/mobile/img34_website-960.jpg",
+        35134
+      ],
+      [
+        1280,
+        "web-images/mobile/img34_website-1280.jpg",
+        54917
+      ]
+    ]
+  }
+]
