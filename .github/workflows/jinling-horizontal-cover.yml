@@ -1,0 +1,54 @@
+name: Restore original horizontal film cover
+on:
+  push:
+    branches: [jinling-horizontal-cover-20261214]
+    paths: ['.github/workflows/jinling-horizontal-cover.yml']
+permissions:
+  contents: write
+jobs:
+  cover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0
+      - name: Localize original horizontal Bilibili artwork
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.request import Request,urlopen
+          from PIL import Image,ImageOps
+          from io import BytesIO
+          import re
+          url='https://i0.hdslb.com/bfs/archive/4c517371ad0bf77a74f1b6c5eeb9a52f45bdb307.jpg'
+          req=Request(url,headers={'User-Agent':'Mozilla/5.0','Referer':'https://www.bilibili.com/'})
+          with urlopen(req,timeout=25) as f:
+              data=f.read(15000000)
+          with Image.open(BytesIO(data)) as raw:
+              im=ImageOps.exif_transpose(raw).convert('RGB')
+              w,h=im.size
+              assert w/h>1.55 and w/h<2.0 and w>=900,(w,h)
+              im.save('jinling-cover-horizontal.webp','WEBP',quality=93,method=6)
+          with Image.open('jinling-cover-horizontal.webp') as check:
+              check.load()
+              assert check.size==(w,h)
+          p=Path('index.html')
+          s=p.read_text(encoding='utf-8')
+          old='<img class="jinling-cover poster-fallback" src="jinling-poster.webp" alt="《金陵来信》正式电影海报" width="720" height="960" loading="lazy" decoding="async">'
+          assert s.count(old)==1
+          new=f'<img class="jinling-cover" src="jinling-cover-horizontal.webp" alt="《金陵来信》横版电影海报" width="{w}" height="{h}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'jinling-poster.webp\';this.classList.add(\'poster-fallback\');">'
+          s=s.replace(old,new).replace('content="native-webp-20261214"','content="native-webp-horizontal-20261214"')
+          assert 'class="film-poster-editorial"' in s and 'href="jinling-poster.webp"' in s
+          p.write_text(s,encoding='utf-8')
+          print(w,h,Path('jinling-cover-horizontal.webp').stat().st_size)
+          PY
+      - name: Commit restored cover
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html jinling-cover-horizontal.webp
+          git commit -m "Restore original landscape film poster as local WebP"
+          git push origin HEAD:jinling-horizontal-cover-20261214
