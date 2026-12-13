@@ -6,7 +6,7 @@
 <title>丁齐儿 Qier Ding · Portfolio 2026</title>
 <meta name="description" content="丁齐儿个人作品集：影像创作、摄影、平面设计、视觉识别与新媒体运营。澳门大学教育行政管理硕士，传媒与管理复合背景。">
 <meta name="theme-color" content="#0c0c0c">
-<meta name="portfolio-build" content="film-covers-mobile-20261212">
+<meta name="portfolio-build" content="editorial-film-20261214">
 <style>
   :root{
     --gold:#C9A96E;--gold-dim:rgba(201,169,110,.22);
@@ -337,6 +337,60 @@
 </style>
 <noscript><style>.reveal,.reveal-left,.reveal-right,.stagger>*{opacity:1!important;transform:none!important;}</style></noscript>
 
+<style>
+
+  /* Editorial refinement, existing black and gold palette. */
+  #loader{display:none;}
+  .featured-film{border-bottom:1px solid var(--gold-dim);background:var(--bg);padding:0 24px;}
+  .featured-film-inner{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0 24px;}
+  .feature-kicker,.film-note-label{display:block;color:var(--gold);font-size:10px;letter-spacing:.17em;font-weight:500;}
+  .featured-film p{font-family:var(--serif);font-size:clamp(16px,2vw,22px);color:var(--text);margin-top:5px;line-height:1.5;}
+  .featured-film p span{color:#b2aaa0;font-style:italic;font-size:.76em;margin-left:12px;}
+  .feature-action,.film-watch-row a{color:var(--gold);font-size:13px;text-decoration:none;white-space:nowrap;padding:8px 0;border-bottom:1px solid var(--gold-dim);}
+  .feature-action:hover,.film-watch-row a:hover{border-color:var(--gold);}
+  .film-editorial{margin-bottom:64px;scroll-margin-top:104px;}
+  .film-editorial .wk-title{font-family:var(--serif);font-size:clamp(32px,5vw,54px);font-weight:400;line-height:1.2;}
+  .film-editorial .wk-en{margin-top:7px;}
+  .film-editorial .wk-role{margin-top:14px;}
+  .film-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 24px;font-size:12px;color:#a9a298;}
+  .film-editorial-player{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--gold-dim);background:#101010;}
+  .jinling-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;}
+  .jinling-cover.poster-fallback{object-fit:contain;}
+  .jinling-cover-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.48),transparent 38%);pointer-events:none;}
+  .editorial-play-icon{position:relative;color:#fff;background:rgba(10,10,10,.6);border-color:rgba(255,255,255,.85);width:62px;height:62px;}
+  .editorial-play-label{position:absolute;bottom:7%;left:0;right:0;color:#fff;font-size:14px;letter-spacing:.05em;text-shadow:0 1px 5px #000;}
+  .editorial-play-label span{font-size:12px;margin-left:6px;}
+  .film-play:focus-visible,.feature-action:focus-visible,.film-watch-row a:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;}
+  .film-watch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 36px;}
+  .film-version{font-size:12px;color:#b2aaa0;}
+  .film-story-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.85fr);gap:clamp(28px,6vw,76px);align-items:start;}
+  .film-story .wk-body{color:#ccc5b9;font-size:15px;line-height:1.95;}
+  .film-story .film-logline{font-family:var(--serif);font-size:clamp(19px,2.3vw,26px);line-height:1.65;color:var(--text);margin:12px 0;}
+  .film-english{font-family:var(--serif);font-size:14px;line-height:1.7;color:#a9a298;margin-top:12px;}
+  .director-label{margin:27px 0 10px;}
+  .film-facts{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px;padding-top:18px;border-top:1px solid var(--gold-dim);}
+  .film-facts span{display:block;font-size:11px;color:#a9a298;margin-bottom:5px;}
+  .film-facts strong{display:block;font-size:13px;color:var(--text);font-weight:500;}
+  .film-disclosure{font-size:12px;color:#aaa399;line-height:1.8;margin-top:22px;}
+  .film-poster-editorial{margin:0;min-width:0;}
+  .film-poster-editorial img{display:block;width:100%;height:auto;border:1px solid var(--gold-dim);}
+  .film-poster-editorial figcaption{font-size:10px;letter-spacing:.11em;color:#a9a298;margin-top:10px;}
+  .footer-bar{border-top:1px solid var(--gold-dim);padding-top:42px;padding-bottom:42px;}
+  .footer-contact-label{margin-top:16px;color:var(--gold)!important;font-size:10px!important;letter-spacing:.12em!important;}
+  @media(max-width:700px){
+    .featured-film{padding:0 20px;}
+    .featured-film-inner{padding:17px 0;gap:12px;}
+    .featured-film p span{display:block;margin-left:0;font-size:12px;}
+    .feature-action{font-size:12px;}
+    .film-story-grid{grid-template-columns:minmax(0,1fr);gap:24px;}
+    .film-poster-editorial{max-width:360px;margin:auto;}
+    .film-watch-row{margin-bottom:23px;}
+    .film-meta{font-size:11px;margin-bottom:18px;}
+    .editorial-play-icon{width:44px;height:44px;font-size:17px;}
+    .editorial-play-label{font-size:12px;}
+    .film-editorial{margin-bottom:42px;}
+  }
+</style>
 </head>
 <body>
 
@@ -371,6 +425,13 @@
     <div class="scroll-ind-line"></div>
   </a>
 </section>
+
+<aside class="featured-film" aria-label="精选影像作品">
+  <div class="featured-film-inner">
+    <div><span class="feature-kicker">SELECTED FILM · 2026</span><p>金陵来信 <span lang="en">A Letter from Jinling</span></p></div>
+    <a href="#jinling" class="feature-action">观看作品 <span aria-hidden="true">↗</span></a>
+  </div>
+</aside>
 
 <!-- ABOUT -->
 <section id="about">
@@ -430,31 +491,43 @@
     <h2 class="sec-title reveal">影像作品</h2>
 
     <!-- 01 金陵来信 -->
-    <article id="jinling" class="reveal" style="margin-bottom:64px;">
-      <div class="wk-cat">01 · AIGC Narrative Short Film · 原创剧情短片 · 2026</div>
+    <article id="jinling" class="reveal film-editorial">
+      <div class="wk-cat">01 · ORIGINAL AIGC NARRATIVE SHORT · 2026</div>
       <h3 class="wk-title">金陵来信</h3>
-      <div class="wk-en">A Letter from Jinling</div>
-      <div class="wk-role">编剧 / 导演 / AIGC视觉创作 · Writer / Director / AIGC Visual Creation</div>
-      <div class="jinling-layout"><div class="jinling-film-info">
-      <div class="jinling-player" style="position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid rgba(201,169,110,.25);margin:24px 0 12px;background:#171511;">
-        <button type="button" class="film-play jinling-play" data-title="金陵来信 · A Letter from Jinling" data-video="https://player.bilibili.com/player.html?bvid=BV1vSCoz7EfD&amp;page=1&amp;high_quality=1&amp;danmaku=0" aria-label="播放《金陵来信》完整影片">
-          <img src="https://i0.hdslb.com/bfs/archive/4c517371ad0bf77a74f1b6c5eeb9a52f45bdb307.jpg" alt="《金陵来信》正式电影海报" width="1648" height="928" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;" onerror="this.hidden=true;this.style.display='none';">
-          <span style="position:absolute;inset:0;background:linear-gradient(transparent 65%,rgba(0,0,0,.72));pointer-events:none;"></span>
-          <span class="film-play-icon" aria-hidden="true" style="position:relative;background:rgba(15,13,10,.65);color:#fff;border-color:#fff;">▶</span>
-          <span style="position:absolute;bottom:7%;left:0;right:0;text-align:center;color:#fff;text-shadow:0 1px 5px #000;">播放完整影片 · Play Film</span>
+      <div class="wk-en" lang="en">A Letter from Jinling</div>
+      <div class="wk-role">编剧 · 导演 · AIGC视觉创作</div>
+      <div class="film-meta"><span>剧情短片 / Narrative short</span><span>中英双语 / Chinese &amp; English</span></div>
+      <div class="jinling-player film-editorial-player">
+        <button type="button" class="film-play jinling-play" data-title="金陵来信 · A Letter from Jinling" data-video="https://player.bilibili.com/player.html?bvid=BV1vSCoz7EfD&amp;page=1&amp;high_quality=1&amp;danmaku=0" aria-label="播放《金陵来信》此前发布版本">
+          <img class="jinling-cover" src="https://i0.hdslb.com/bfs/archive/4c517371ad0bf77a74f1b6c5eeb9a52f45bdb307.jpg" alt="《金陵来信》影片封面" width="1648" height="928" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='jinling-poster.webp';this.classList.add('poster-fallback');">
+          <span class="jinling-cover-shade" aria-hidden="true"></span>
+          <span class="film-play-icon editorial-play-icon" aria-hidden="true">▶</span>
+          <span class="editorial-play-label">播放影片 <span lang="en">Play film</span></span>
         </button>
       </div>
-      <p class="cap" style="margin-bottom:24px;">AIGC剧情短片 · 2026 · <a href="https://www.bilibili.com/video/BV1vSCoz7EfD/" target="_blank" rel="noopener noreferrer" style="color:var(--gold);">在B站观看 · Watch on Bilibili ↗</a></p>
-      <p class="wk-body" style="max-width:780px;">一封未能寄出的书信，在数百年后被重新发现。一位回到南京的年轻女性，循着明代画工留下的文字与织锦纹样，在古城墙、秦淮河、云锦工坊与玄武湖之间，重新理解故乡与远方。</p>
-      <p class="wk-body" style="max-width:780px;margin-top:12px;">从剧本构思、分镜设计、人物设定到AI影像生成、配音与后期剪辑，以生成式人工智能辅助传统影视创作，探索南京历史文化与非遗技艺的数字化表达。</p>
-      <p class="wk-body" lang="en" style="max-width:780px;margin-top:12px;">An unsent letter from the Ming dynasty leads a young woman through present-day Nanjing, where memories of home and the possibilities of departure meet. The film explores AI-assisted visual storytelling and the digital interpretation of cultural heritage.</p>
-      <div class="about-tags" style="margin-top:20px;"><span class="tag">AIGC</span><span class="tag">影视编导 · Film Direction</span><span class="tag">文化传播 · Cultural Communication</span><span class="tag">数字内容创作 · Digital Content</span></div>
-      <p class="cap" style="margin-top:16px;">本片为AIGC艺术创作，历史人物及书信情节均为虚构，部分历史、城市及传统工艺场景为艺术化演绎。</p>
+      <div class="film-watch-row">
+        <span class="film-version">当前为此前发布版本 · 导演精剪版待更新</span>
+        <a href="https://www.bilibili.com/video/BV1vSCoz7EfD/" target="_blank" rel="noopener noreferrer">Bilibili · 高清观看 ↗</a>
       </div>
-      <figure class="jinling-poster" hidden>
-        <a href="jinling-poster.webp" target="_blank" rel="noopener noreferrer" aria-label="查看《金陵来信》竖版电影海报"><img src="jinling-poster.webp" width="720" height="960" loading="eager" decoding="async" alt="《金陵来信》竖版电影海报：女主读信、南京古城与玄武湖暮色" onload="this.closest('figure').hidden=false;this.closest('.jinling-layout').classList.add('poster-ready')" onerror="this.closest('figure').hidden=true"></a>
-        <figcaption class="cap">电影海报 · Film Poster</figcaption>
-      </figure>
+      <div class="film-story-grid">
+        <div class="film-story">
+          <div class="film-note-label">SYNOPSIS · 故事</div>
+          <p class="wk-body film-logline">一封未能寄出的书信，在数百年后被重新发现。</p>
+          <p class="wk-body">回到南京的沈知微，在古城墙发现明代画工留下的书信与织锦纹样。循着这份跨越时间的记忆，她重新思考故乡、远方与自己的选择。</p>
+          <p class="film-english" lang="en">An unsent letter from the Ming dynasty leads a young woman through present-day Nanjing, where memories of home meet the possibilities of departure.</p>
+          <div class="film-note-label director-label">DIRECTOR'S NOTE · 创作手记</div>
+          <p class="wk-body">以城墙、云锦与湖水串联古今，让南京的文化记忆在人物的行动与情感中自然展开。以生成式人工智能辅助影像创作，完成剧本、分镜、视觉设计与后期叙事的整体实践。</p>
+          <p class="film-english" lang="en">A story of home, distance and continuity, told through AI-assisted cinematic storytelling.</p>
+          <div class="film-facts">
+            <div><span>创作身份 / Role</span><strong>编剧、导演、AIGC视觉创作</strong></div>
+            <div><span>导演精剪版 / Final cut</span><strong>02:32 · 1080P · 24fps</strong></div>
+          </div>
+          <p class="film-disclosure">本片含AI生成画面、配音及配乐。历史人物及书信情节均为虚构，部分场景为艺术化演绎。</p>
+        </div>
+        <figure class="film-poster-editorial">
+          <a href="jinling-poster.webp" target="_blank" rel="noopener noreferrer" aria-label="查看《金陵来信》电影海报"><img src="jinling-poster.webp" width="720" height="960" loading="lazy" decoding="async" alt="《金陵来信》电影海报"></a>
+          <figcaption>FILM POSTER · 电影海报</figcaption>
+        </figure>
       </div>
     </article>
     <hr class="divider">
@@ -769,7 +842,8 @@
     <div class="f-info">
       <p>Film · Photography · Visual Design · Media Operations</p>
       <p>University of Macau · 澳門大學 · 2026</p>
-      <p style="margin-top:10px;"><a class="text-link" href="mailto:835871120@qq.com">835871120@qq.com</a></p>
+      <p class="footer-contact-label">CONTACT · 交流与合作</p>
+      <p><a class="text-link" href="mailto:835871120@qq.com?subject=Portfolio%20%7C%20%E4%BD%9C%E5%93%81%E4%BA%A4%E6%B5%81">835871120@qq.com</a></p>
       <p><a class="text-link" href="#hero">返回顶部 ↑</a></p>
     </div>
   </div>
