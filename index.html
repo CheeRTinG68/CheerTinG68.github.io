@@ -6,7 +6,7 @@
 <title>丁齐儿 Qier Ding · Portfolio 2026</title>
 <meta name="description" content="丁齐儿个人作品集：影像创作、摄影、平面设计、视觉识别与新媒体运营。澳门大学教育行政管理硕士，传媒与管理复合背景。">
 <meta name="theme-color" content="#0c0c0c">
-<meta name="portfolio-build" content="native-webp-horizontal-20261214">
+<meta name="portfolio-build" content="moderated-guestbook-20261214">
 <style>
   :root{
     --gold:#C9A96E;--gold-dim:rgba(201,169,110,.22);
@@ -405,6 +405,35 @@ nav{transform:none;animation:none;}
 .footer-bar{max-width:1296px;margin:auto;}
 @media(max-width:520px){.featured-film-inner{align-items:center;}.film-poster-editorial{width:min(100%,340px);}}
 </style>
+<style>
+#guestbook{scroll-margin-top:100px;border-top:1px solid var(--gold-dim);}
+.guestbook-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,7vw,88px);margin-top:28px;align-items:start;}
+.guestbook-notes{font-size:14px;line-height:1.9;color:#b8b1a7;}
+.guestbook-lead{font-family:var(--serif);font-size:clamp(20px,2.5vw,29px);color:var(--text);margin-bottom:12px;}
+.guestbook-en{font-family:var(--serif);font-size:14px;color:#a9a298;margin-top:14px;}
+.guestbook-approved{border-top:1px solid var(--gold-dim);margin-top:32px;padding-top:22px;}
+.guestbook-approved h3{font-size:14px;font-weight:500;color:var(--gold);}
+.guestbook-approved h3 span{font-size:11px;color:#a9a298;margin-left:8px;}
+.guestbook-empty{font-size:13px;color:#a9a298;margin-top:12px;}
+.guestbook-entry{border-bottom:1px solid var(--gold-dim);padding:16px 0;overflow-wrap:anywhere;}
+.guestbook-entry cite{font-size:12px;color:var(--gold);font-style:normal;}
+.guestbook-form{display:flex;flex-direction:column;gap:11px;min-width:0;}
+.guestbook-form label{font-size:13px;color:var(--text);}
+.guestbook-form label span[lang]{color:#a9a298;font-size:11px;margin-left:6px;}
+.guestbook-form input[type=text],.guestbook-form textarea{width:100%;border:1px solid #4b4235;background:#151412;color:var(--text);padding:12px 14px;font:inherit;font-size:16px;line-height:1.5;border-radius:2px;}
+.guestbook-form textarea{resize:vertical;min-height:125px;}
+.guestbook-form input::placeholder,.guestbook-form textarea::placeholder{color:#8f887e;}
+.guestbook-form input:focus-visible,.guestbook-form textarea:focus-visible,.guestbook-actions button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.guestbook-count{font-size:11px;color:#a9a298;text-align:right;margin-top:-7px;}
+.guestbook-consent{display:flex;align-items:flex-start;gap:9px;line-height:1.65;margin-top:2px;}
+.guestbook-consent input{accent-color:var(--gold);margin-top:4px;flex:none;}
+.guestbook-privacy,.guestbook-status{font-size:12px;line-height:1.75;color:#aaa399;overflow-wrap:anywhere;}
+.guestbook-actions{display:flex;gap:12px;flex-wrap:wrap;margin:4px 0;}
+.guestbook-actions button{font:inherit;font-size:13px;padding:10px 18px;cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:2px;}
+.guestbook-actions button:first-child{background:var(--gold);color:#15110c;}
+.guestbook-status a{color:var(--gold);}
+@media(max-width:700px){.guestbook-grid{grid-template-columns:minmax(0,1fr);gap:28px;}.guestbook-approved{margin-top:24px;}.guestbook-actions button{min-height:44px;}}
+</style>
 </head>
 <body>
 
@@ -418,6 +447,7 @@ nav{transform:none;animation:none;}
     <a href="#photo">摄影</a>
     <a href="#graphic">设计</a>
     <a href="#vi">视觉识别</a>
+    <a href="#guestbook">留言</a>
   </div>
 </nav>
 
@@ -838,6 +868,42 @@ nav{transform:none;animation:none;}
   </div>
 </section>
 
+<!-- GUESTBOOK: only owner-approved entries may be added to the public list. -->
+<section id="guestbook" aria-labelledby="guestbook-heading">
+  <div class="wrap">
+    <div class="label">Guestbook · 留言</div>
+    <h2 class="sec-title" id="guestbook-heading">留下一句话</h2>
+    <div class="guestbook-grid">
+      <div class="guestbook-notes">
+        <p class="guestbook-lead">感谢你在这里驻足。</p>
+        <p>如果有某一幅画面、某一段故事让你有所感触，欢迎留下你的想法。也欢迎作品建议与创作交流。</p>
+        <p class="guestbook-en" lang="en">Thank you for spending a moment here. Your thoughts and feedback are always welcome.</p>
+        <div class="guestbook-approved">
+          <h3>精选留言 <span lang="en">Selected notes</span></h3>
+          <div id="guestbook-entries" aria-live="polite">
+            <!-- Add only explicitly approved, anonymized public messages here. Escape all user text. -->
+            <p class="guestbook-empty">暂时还没有公开留言。</p>
+          </div>
+        </div>
+      </div>
+      <form id="guestbook-form" class="guestbook-form" action="mailto:835871120@qq.com" method="post" enctype="text/plain">
+        <label for="gb-name">称呼 <span lang="en">Name</span></label>
+        <input id="gb-name" name="称呼" type="text" maxlength="40" placeholder="可匿名" autocomplete="nickname">
+        <label for="gb-message">留言 <span lang="en">Message</span></label>
+        <textarea id="gb-message" name="留言" rows="5" maxlength="500" required placeholder="写下你想说的话……"></textarea>
+        <div class="guestbook-count" id="gb-count" aria-live="off">0 / 500</div>
+        <label class="guestbook-consent"><input id="gb-public" name="同意审核后公开" type="checkbox"> <span>同意经本人审核后公开此留言及称呼（选填）。</span></label>
+        <p class="guestbook-privacy">留言通过邮件私下提交，不会自动公开。未勾选时仅作私人交流；请勿填写身份证号、电话等敏感信息。</p>
+        <div class="guestbook-actions">
+          <button type="submit">通过邮件提交 <span aria-hidden="true">↗</span></button>
+          <button type="button" id="gb-copy">复制留言</button>
+        </div>
+        <p id="gb-status" class="guestbook-status" role="status">点击提交将打开邮件应用，发送邮件后才算提交。也可复制留言，发送至 <a href="mailto:835871120@qq.com">835871120@qq.com</a>。</p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-hero"><div class="img-nat"><img data-original="img35_fireworks.jpg" alt="澳门烟花" width="1620" height="1080" src="web-images/native/img35_fireworks-960.webp" srcset="web-images/native/img35_fireworks-480.webp 480w, web-images/native/img35_fireworks-960.webp 960w, web-images/native/img35_fireworks-1620.webp 1620w" sizes="(max-width: 700px) 94vw, (max-width: 1300px) 92vw, 1200px" loading="lazy" decoding="async" data-fallback="data:image/jpeg;base64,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" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.fallback;"></div></div>
@@ -864,6 +930,36 @@ document.querySelectorAll('.film-play').forEach(button=>button.addEventListener(
   frame.allow='autoplay; fullscreen; picture-in-picture';
   button.replaceWith(frame);
 }));
+</script>
+<script>
+(function(){
+  const form=document.getElementById('guestbook-form');
+  const message=document.getElementById('gb-message');
+  const count=document.getElementById('gb-count');
+  const status=document.getElementById('gb-status');
+  function draft(){
+    const name=document.getElementById('gb-name').value.trim()||'匿名';
+    const consent=document.getElementById('gb-public').checked?'同意审核后公开':'仅私人交流，不公开';
+    return '称呼：'+name+'\n公开授权：'+consent+'\n\n'+message.value.trim();
+  }
+  message.addEventListener('input',()=>{count.textContent=message.value.length+' / 500';message.setCustomValidity('');});
+  function valid(){
+    message.setCustomValidity(message.value.trim()?'':'请填写留言。');
+    return form.reportValidity();
+  }
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(!valid())return;
+    const url='mailto:835871120@qq.com?subject='+encodeURIComponent('作品集留言 | Portfolio Guestbook')+'&body='+encodeURIComponent(draft());
+    status.textContent='请在打开的邮件应用中确认并发送。网页不会自动发送或公开留言。';
+    window.location.href=url;
+  });
+  document.getElementById('gb-copy').addEventListener('click',async()=>{
+    if(!valid())return;
+    try{await navigator.clipboard.writeText(draft());status.textContent='已复制留言，请发送至 835871120@qq.com；发送后才算提交。';}
+    catch(e){status.textContent='复制未成功，请手动复制留言并发送至 835871120@qq.com。';}
+  });
+})();
 </script>
 </body>
 </html>
