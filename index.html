@@ -6,7 +6,7 @@
 <title>丁齐儿 Qier Ding · Portfolio 2026</title>
 <meta name="description" content="丁齐儿个人作品集：影像创作、摄影、平面设计、视觉识别与新媒体运营。澳门大学教育行政管理硕士，传媒与管理复合背景。">
 <meta name="theme-color" content="#0c0c0c">
-<meta name="portfolio-build" content="guestbook-paused-20261214">
+<meta name="portfolio-build" content="guestbook-tencent-20261214">
 <style>
   :root{
     --gold:#C9A96E;--gold-dim:rgba(201,169,110,.22);
@@ -492,6 +492,18 @@ nav{transform:none;animation:none;}
 }
 @media(max-width:520px){#hero.portfolio-cover{margin-top:100px;}.cover-inner{padding-top:30px;}.cover-actions a,.colophon-links a{min-height:44px;display:inline-flex;align-items:center;}.colophon-bottom{font-size:9px;}}
 </style>
+<style>
+.guestbook-invite{border:1px solid var(--gold-dim);padding:clamp(20px,3vw,32px);background:#121110;min-width:0;}
+.guestbook-invite .guestbook-lead{margin-bottom:0;}
+.guestbook-open{display:inline-flex;align-items:center;gap:25px;padding:12px 22px;background:#c9a96e;color:#15110c;text-decoration:none;font-size:14px;min-height:44px;}
+.guestbook-open:hover{background:#dbc092;}
+.guestbook-open:focus-visible,.guestbook-inline summary:focus-visible{outline:2px solid #c9a96e;outline-offset:4px;}
+.guestbook-inline{min-width:0;margin-top:5px;}
+.guestbook-inline summary{cursor:pointer;color:#c9a96e;font-size:13px;padding:10px 0;}
+.guestbook-frame{display:block;width:100%;height:680px;border:0;background:#fff;margin:10px 0;}
+.guestbook-service{margin-top:4px;}
+@media(max-width:700px){.guestbook-invite{padding:20px;}.guestbook-frame{height:620px;}}
+</style>
 </head>
 <body>
 
@@ -957,13 +969,19 @@ nav{transform:none;animation:none;}
           </div>
         </div>
       </div>
-      <div class="guestbook-form" aria-label="留言与作品交流">
-  <p class="guestbook-lead">作品交流</p>
-  <p class="guestbook-privacy">在线留言暂未开放，欢迎通过邮箱与我交流。留言未经同意与审核不会公开。</p>
-  <p class="colophon-contact"><a href="mailto:835871120@qq.com">835871120@qq.com</a></p>
-  <div class="guestbook-actions"><button type="button" id="gb-copy-email">复制邮箱</button></div>
-  <p id="gb-status" class="guestbook-status" role="status"></p>
-</div>
+      <div class="guestbook-form guestbook-invite" aria-label="留言与作品交流">
+        <p class="guestbook-lead">欢迎留言</p>
+        <p class="guestbook-privacy">可匿名填写。留言由腾讯问卷收集，仅在获得公开授权并经创作者审核后展示。</p>
+        <div class="guestbook-actions">
+          <a class="guestbook-open" href="https://wj.qq.com/s2/29053266/gx8z/" target="_blank" rel="noopener noreferrer">写下留言 <span aria-hidden="true">↗</span></a>
+        </div>
+        <details id="gb-inline" class="guestbook-inline">
+          <summary>在当前网页填写</summary>
+          <div id="gb-frame-slot"></div>
+          <p class="guestbook-privacy">若内嵌页面无法显示，请使用上方的「写下留言」独立打开。</p>
+        </details>
+        <p class="guestbook-privacy guestbook-service">留言由腾讯问卷提供收集服务，请勿填写敏感个人信息。</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1002,11 +1020,19 @@ document.querySelectorAll('.film-play').forEach(button=>button.addEventListener(
 }));
 </script>
 <script>
-document.getElementById('gb-copy-email').addEventListener('click',async()=>{
-  const status=document.getElementById('gb-status');
-  try{await navigator.clipboard.writeText('835871120@qq.com');status.textContent='邮箱已复制。';}
-  catch(e){status.textContent='请手动复制上方邮箱地址。';}
-});
+(function(){
+  const details=document.getElementById('gb-inline');
+  const slot=document.getElementById('gb-frame-slot');
+  details.addEventListener('toggle',()=>{
+    if(!details.open||slot.firstChild)return;
+    const frame=document.createElement('iframe');
+    frame.title='作品集留言簿';
+    frame.src='https://wj.qq.com/s2/29053266/gx8z/';
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+    frame.className='guestbook-frame';
+    slot.appendChild(frame);
+  });
+})();
 </script>
 </body>
 </html>
