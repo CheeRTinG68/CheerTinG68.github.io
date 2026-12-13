@@ -6,7 +6,7 @@
 <title>丁齐儿 Qier Ding · Portfolio 2026</title>
 <meta name="description" content="丁齐儿个人作品集：影像创作、摄影、平面设计、视觉识别与新媒体运营。澳门大学教育行政管理硕士，传媒与管理复合背景。">
 <meta name="theme-color" content="#0c0c0c">
-<meta name="portfolio-build" content="editorial-cover-colophon-20261214">
+<meta name="portfolio-build" content="guestbook-response-20261214">
 <style>
   :root{
     --gold:#C9A96E;--gold-dim:rgba(201,169,110,.22);
@@ -432,6 +432,9 @@ nav{transform:none;animation:none;}
 .guestbook-actions button{font:inherit;font-size:13px;padding:10px 18px;cursor:pointer;border:1px solid var(--gold);background:transparent;color:var(--gold);border-radius:2px;}
 .guestbook-actions button:first-child{background:var(--gold);color:#15110c;}
 .guestbook-status a,.guestbook-privacy a{color:var(--gold);}
+.guestbook-status[data-state="success"]{color:#9bbba8;}
+.guestbook-status[data-state="error"]{color:#e2ae94;}
+.guestbook-actions button:disabled{opacity:.55;cursor:wait;}
 @media(max-width:700px){.guestbook-grid{grid-template-columns:minmax(0,1fr);gap:28px;}.guestbook-approved{margin-top:24px;}.guestbook-actions button{min-height:44px;}}
 </style>
 <style>
@@ -957,6 +960,7 @@ nav{transform:none;animation:none;}
       <form id="guestbook-form" class="guestbook-form" action="https://formsubmit.co/835871120@qq.com" method="POST" accept-charset="UTF-8">
         <input type="hidden" name="_subject" value="作品集留言 | Portfolio Guestbook">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
         <div hidden aria-hidden="true"><input type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
         <label for="gb-name">称呼 <span lang="en">Name</span></label>
         <input id="gb-name" name="称呼" type="text" maxlength="40" placeholder="可匿名" autocomplete="nickname">
@@ -966,10 +970,10 @@ nav{transform:none;animation:none;}
         <label class="guestbook-consent"><input id="gb-public" name="公开授权" type="checkbox" value="同意审核后公开留言及称呼"> <span>同意经本人审核后公开此留言及称呼（选填）。</span></label>
         <p class="guestbook-privacy">留言由第三方表单服务 FormSubmit 转发至创作者邮箱，不会自动公开。未勾选时仅作私人交流。请勿填写敏感个人信息。<br><a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">表单服务说明</a></p>
         <div class="guestbook-actions">
-          <button type="submit">提交留言 <span aria-hidden="true">↗</span></button>
+          <button type="submit" id="gb-submit">提交留言 <span aria-hidden="true">↗</span></button>
           <button type="button" id="gb-copy">复制留言</button>
         </div>
-        <p id="gb-status" class="guestbook-status" role="status">提交后请根据页面提示完成验证；以表单服务的处理结果为准。若网络无法连接，也可复制留言后自行发送邮件。</p>
+        <p id="gb-status" class="guestbook-status" role="status">留言提交后会在此显示处理结果，不需要离开网页。</p>
       </form>
     </div>
   </div>
@@ -1024,12 +1028,56 @@ document.querySelectorAll('.film-play').forEach(button=>button.addEventListener(
     message.setCustomValidity(message.value.trim()?'':'请填写留言。');
     return form.reportValidity();
   }
-  form.addEventListener('submit',event=>{
-    if(!valid()){event.preventDefault();return;}
-    status.textContent='正在提交，请根据表单服务的页面提示完成操作。';
-  });
-  window.addEventListener('pageshow',()=>{
-    status.textContent='填写后直接提交，无需打开邮件客户端。若网络无法连接，可复制留言后自行发送邮件。';
+  const submit=document.getElementById('gb-submit');
+  let busy=false;
+  function feedback(text,state){
+    status.textContent=text;
+    status.dataset.state=state;
+  }
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(busy||!valid())return;
+    busy=true;
+    submit.disabled=true;
+    submit.textContent='提交中…';
+    form.setAttribute('aria-busy','true');
+    feedback('正在连接留言服务…','pending');
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),12000);
+    try{
+      const data=new FormData(form);
+      data.set('称呼',document.getElementById('gb-name').value.trim()||'匿名');
+      data.set('留言',message.value.trim());
+      data.set('公开授权',document.getElementById('gb-public').checked?'同意审核后公开留言及称呼':'仅私人交流，不公开');
+      const response=await fetch('https://formsubmit.co/ajax/835871120@qq.com',{
+        method:'POST',
+        headers:{'Accept':'application/json'},
+        body:data,
+        signal:controller.signal,
+        credentials:'omit'
+      });
+      let result;
+      try{result=await response.json();}
+      catch(e){throw new Error('invalid-response');}
+      const detail=String(result.message||'');
+      if(/activat|confirm.*email|verif.*email/i.test(detail)){
+        feedback('留言服务尚需创作者完成邮箱激活，请稍后再试。你的留言仍保留在输入框内。','error');
+      }else if(response.ok&&(result.success===true||result.success==='true')){
+        feedback('留言已提交至留言服务，感谢你的交流！留言不会自动公开。','success');
+        form.reset();
+        count.textContent='0 / 500';
+      }else{
+        feedback('留言服务未接受本次提交。内容已保留，可稍后重试或复制留言。','error');
+      }
+    }catch(error){
+      feedback(error.name==='AbortError'?'连接超时，暂时无法确认是否收到留言。内容已保留，请勿连续重复提交。':'未能连接留言服务或确认提交结果。内容已保留，可复制留言或稍后重试。','error');
+    }finally{
+      clearTimeout(timeout);
+      busy=false;
+      submit.disabled=false;
+      submit.textContent='提交留言 ↗';
+      form.removeAttribute('aria-busy');
+    }
   });
   document.getElementById('gb-copy').addEventListener('click',async()=>{
     if(!valid())return;
