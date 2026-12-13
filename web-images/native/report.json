@@ -1,0 +1,670 @@
+{
+  "unique_originals": 35,
+  "image_elements": 38,
+  "variants": 97,
+  "original_bytes": 93893514,
+  "largest_variant_bytes": 14770250,
+  "middle_variant_bytes": 4609958,
+  "images": {
+    "img01_cover_banner.jpg": {
+      "original_bytes": 3104938,
+      "variants": [
+        {
+          "width": 640,
+          "file": "web-images/native/img01_cover_banner-640.webp",
+          "bytes": 87488
+        },
+        {
+          "width": 1280,
+          "file": "web-images/native/img01_cover_banner-1280.webp",
+          "bytes": 296616
+        },
+        {
+          "width": 1672,
+          "file": "web-images/native/img01_cover_banner-1672.webp",
+          "bytes": 442624
+        }
+      ]
+    },
+    "img03_avatar_illustration.png": {
+      "original_bytes": 1542377,
+      "variants": [
+        {
+          "width": 320,
+          "file": "web-images/native/img03_avatar_illustration-320.webp",
+          "bytes": 29762
+        },
+        {
+          "width": 480,
+          "file": "web-images/native/img03_avatar_illustration-480.webp",
+          "bytes": 51606
+        }
+      ]
+    },
+    "img02_sunset_river.jpg": {
+      "original_bytes": 123843,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img02_sunset_river-480.webp",
+          "bytes": 103532
+        },
+        {
+          "width": 724,
+          "file": "web-images/native/img02_sunset_river-724.webp",
+          "bytes": 210068
+        }
+      ]
+    },
+    "img05_luocha_still_mirror.jpg": {
+      "original_bytes": 52265,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img05_luocha_still_mirror-480.webp",
+          "bytes": 21514
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img05_luocha_still_mirror-960.webp",
+          "bytes": 67360
+        },
+        {
+          "width": 986,
+          "file": "web-images/native/img05_luocha_still_mirror-986.webp",
+          "bytes": 68024
+        }
+      ]
+    },
+    "img06_luocha_still_sofa.jpg": {
+      "original_bytes": 89447,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img06_luocha_still_sofa-480.webp",
+          "bytes": 35576
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img06_luocha_still_sofa-960.webp",
+          "bytes": 100550
+        },
+        {
+          "width": 1022,
+          "file": "web-images/native/img06_luocha_still_sofa-1022.webp",
+          "bytes": 106618
+        }
+      ]
+    },
+    "img07_band_portrait.jpg": {
+      "original_bytes": 51337,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img07_band_portrait-480.webp",
+          "bytes": 15066
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img07_band_portrait-960.webp",
+          "bytes": 50906
+        },
+        {
+          "width": 1080,
+          "file": "web-images/native/img07_band_portrait-1080.webp",
+          "bytes": 60604
+        }
+      ]
+    },
+    "img04_concert_stage.jpg": {
+      "original_bytes": 72108,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img04_concert_stage-480.webp",
+          "bytes": 9200
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img04_concert_stage-960.webp",
+          "bytes": 28690
+        },
+        {
+          "width": 1619,
+          "file": "web-images/native/img04_concert_stage-1619.webp",
+          "bytes": 75648
+        }
+      ]
+    },
+    "img08_tunnel_closeup.jpg": {
+      "original_bytes": 26846,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img08_tunnel_closeup-480.webp",
+          "bytes": 12950
+        },
+        {
+          "width": 901,
+          "file": "web-images/native/img08_tunnel_closeup-901.webp",
+          "bytes": 28824
+        }
+      ]
+    },
+    "img10_tunnel_wide.jpg": {
+      "original_bytes": 56221,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img10_tunnel_wide-480.webp",
+          "bytes": 14482
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img10_tunnel_wide-960.webp",
+          "bytes": 36038
+        },
+        {
+          "width": 1125,
+          "file": "web-images/native/img10_tunnel_wide-1125.webp",
+          "bytes": 43764
+        }
+      ]
+    },
+    "img12_drone_light_wide.jpg": {
+      "original_bytes": 195005,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img12_drone_light_wide-480.webp",
+          "bytes": 21218
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img12_drone_light_wide-960.webp",
+          "bytes": 76938
+        },
+        {
+          "width": 1620,
+          "file": "web-images/native/img12_drone_light_wide-1620.webp",
+          "bytes": 204724
+        }
+      ]
+    },
+    "img11_drone_light_closeup.jpg": {
+      "original_bytes": 4485291,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img11_drone_light_closeup-480.webp",
+          "bytes": 31360
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img11_drone_light_closeup-960.webp",
+          "bytes": 90318
+        },
+        {
+          "width": 1920,
+          "file": "web-images/native/img11_drone_light_closeup-1920.webp",
+          "bytes": 223086
+        }
+      ]
+    },
+    "img13_china_post_street.jpg": {
+      "original_bytes": 222656,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img13_china_post_street-480.webp",
+          "bytes": 108240
+        },
+        {
+          "width": 720,
+          "file": "web-images/native/img13_china_post_street-720.webp",
+          "bytes": 195922
+        }
+      ]
+    },
+    "img14_snow_pavilion.jpg": {
+      "original_bytes": 94266,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img14_snow_pavilion-480.webp",
+          "bytes": 31462
+        },
+        {
+          "width": 720,
+          "file": "web-images/native/img14_snow_pavilion-720.webp",
+          "bytes": 57432
+        }
+      ]
+    },
+    "img15_tower_haze.jpg": {
+      "original_bytes": 99605,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img15_tower_haze-480.webp",
+          "bytes": 37884
+        },
+        {
+          "width": 720,
+          "file": "web-images/native/img15_tower_haze-720.webp",
+          "bytes": 63610
+        }
+      ]
+    },
+    "img16_swans.jpg": {
+      "original_bytes": 144022,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img16_swans-480.webp",
+          "bytes": 58466
+        },
+        {
+          "width": 720,
+          "file": "web-images/native/img16_swans-720.webp",
+          "bytes": 101282
+        }
+      ]
+    },
+    "img17_poster_vertical.jpg": {
+      "original_bytes": 6565343,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img17_poster_vertical-480.webp",
+          "bytes": 141328
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img17_poster_vertical-960.webp",
+          "bytes": 512152
+        },
+        {
+          "width": 2400,
+          "file": "web-images/native/img17_poster_vertical-2400.webp",
+          "bytes": 2872892
+        }
+      ]
+    },
+    "img17b_poster_swiss.jpg": {
+      "original_bytes": 7849489,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img17b_poster_swiss-480.webp",
+          "bytes": 81790
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img17b_poster_swiss-960.webp",
+          "bytes": 392634
+        },
+        {
+          "width": 2400,
+          "file": "web-images/native/img17b_poster_swiss-2400.webp",
+          "bytes": 3461962
+        }
+      ]
+    },
+    "img18_poster_situ_A.jpg": {
+      "original_bytes": 1017732,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img18_poster_situ_A-480.webp",
+          "bytes": 106088
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img18_poster_situ_A-960.webp",
+          "bytes": 344650
+        },
+        {
+          "width": 1170,
+          "file": "web-images/native/img18_poster_situ_A-1170.webp",
+          "bytes": 450358
+        }
+      ]
+    },
+    "img19_poster_situ_B.jpg": {
+      "original_bytes": 1001902,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img19_poster_situ_B-480.webp",
+          "bytes": 97180
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img19_poster_situ_B-960.webp",
+          "bytes": 320534
+        },
+        {
+          "width": 1170,
+          "file": "web-images/native/img19_poster_situ_B-1170.webp",
+          "bytes": 412334
+        }
+      ]
+    },
+    "img20_event_banner.png": {
+      "original_bytes": 21022675,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img20_event_banner-480.webp",
+          "bytes": 39564
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img20_event_banner-960.webp",
+          "bytes": 135240
+        },
+        {
+          "width": 2400,
+          "file": "web-images/native/img20_event_banner-2400.webp",
+          "bytes": 699072
+        }
+      ]
+    },
+    "img21_handbook_cover.jpg": {
+      "original_bytes": 18753084,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img21_handbook_cover-480.webp",
+          "bytes": 34218
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img21_handbook_cover-960.webp",
+          "bytes": 122564
+        },
+        {
+          "width": 2400,
+          "file": "web-images/native/img21_handbook_cover-2400.webp",
+          "bytes": 680762
+        }
+      ]
+    },
+    "img22_handbook_interior.jpg": {
+      "original_bytes": 4453073,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img22_handbook_interior-480.webp",
+          "bytes": 38548
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img22_handbook_interior-960.webp",
+          "bytes": 125810
+        },
+        {
+          "width": 2400,
+          "file": "web-images/native/img22_handbook_interior-2400.webp",
+          "bytes": 526768
+        }
+      ]
+    },
+    "img23_xhs_intro.jpg": {
+      "original_bytes": 726609,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img23_xhs_intro-480.webp",
+          "bytes": 76890
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img23_xhs_intro-960.webp",
+          "bytes": 198726
+        },
+        {
+          "width": 2400,
+          "file": "web-images/native/img23_xhs_intro-2400.webp",
+          "bytes": 649926
+        }
+      ]
+    },
+    "img24_xhs_awards.jpg": {
+      "original_bytes": 525560,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img24_xhs_awards-480.webp",
+          "bytes": 39438
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img24_xhs_awards-960.webp",
+          "bytes": 107766
+        },
+        {
+          "width": 2400,
+          "file": "web-images/native/img24_xhs_awards-2400.webp",
+          "bytes": 407866
+        }
+      ]
+    },
+    "img25_logo.jpg": {
+      "original_bytes": 2826364,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img25_logo-480.webp",
+          "bytes": 45396
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img25_logo-960.webp",
+          "bytes": 145830
+        },
+        {
+          "width": 1459,
+          "file": "web-images/native/img25_logo-1459.webp",
+          "bytes": 286782
+        }
+      ]
+    },
+    "img26_ppt_bg.jpg": {
+      "original_bytes": 9490096,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img26_ppt_bg-480.webp",
+          "bytes": 15332
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img26_ppt_bg-960.webp",
+          "bytes": 59160
+        },
+        {
+          "width": 2400,
+          "file": "web-images/native/img26_ppt_bg-2400.webp",
+          "bytes": 294528
+        }
+      ]
+    },
+    "img27_calligraphy.jpeg": {
+      "original_bytes": 743770,
+      "variants": [
+        {
+          "width": 320,
+          "file": "web-images/native/img27_calligraphy-320.webp",
+          "bytes": 17350
+        },
+        {
+          "width": 480,
+          "file": "web-images/native/img27_calligraphy-480.webp",
+          "bytes": 32710
+        }
+      ]
+    },
+    "img28_election_banner1.jpg": {
+      "original_bytes": 1679394,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img28_election_banner1-480.webp",
+          "bytes": 30692
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img28_election_banner1-960.webp",
+          "bytes": 104122
+        },
+        {
+          "width": 1818,
+          "file": "web-images/native/img28_election_banner1-1818.webp",
+          "bytes": 361926
+        }
+      ]
+    },
+    "img29_election_banner2.jpg": {
+      "original_bytes": 1696051,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img29_election_banner2-480.webp",
+          "bytes": 31018
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img29_election_banner2-960.webp",
+          "bytes": 111722
+        },
+        {
+          "width": 1818,
+          "file": "web-images/native/img29_election_banner2-1818.webp",
+          "bytes": 403954
+        }
+      ]
+    },
+    "img30_election_banner3.jpg": {
+      "original_bytes": 1724801,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img30_election_banner3-480.webp",
+          "bytes": 34076
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img30_election_banner3-960.webp",
+          "bytes": 121020
+        },
+        {
+          "width": 1818,
+          "file": "web-images/native/img30_election_banner3-1818.webp",
+          "bytes": 409918
+        }
+      ]
+    },
+    "img31_bookmark1.jpg": {
+      "original_bytes": 1377492,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img31_bookmark1-480.webp",
+          "bytes": 18622
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img31_bookmark1-960.webp",
+          "bytes": 53834
+        },
+        {
+          "width": 1818,
+          "file": "web-images/native/img31_bookmark1-1818.webp",
+          "bytes": 154962
+        }
+      ]
+    },
+    "img32_bookmark2.jpg": {
+      "original_bytes": 1280686,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img32_bookmark2-480.webp",
+          "bytes": 23128
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img32_bookmark2-960.webp",
+          "bytes": 71720
+        },
+        {
+          "width": 1818,
+          "file": "web-images/native/img32_bookmark2-1818.webp",
+          "bytes": 208158
+        }
+      ]
+    },
+    "img33_bookmark_back.jpg": {
+      "original_bytes": 292225,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img33_bookmark_back-480.webp",
+          "bytes": 17872
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img33_bookmark_back-960.webp",
+          "bytes": 54362
+        },
+        {
+          "width": 1818,
+          "file": "web-images/native/img33_bookmark_back-1818.webp",
+          "bytes": 137510
+        }
+      ]
+    },
+    "img34_website.jpg": {
+      "original_bytes": 326744,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img34_website-480.webp",
+          "bytes": 10438
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img34_website-960.webp",
+          "bytes": 32374
+        },
+        {
+          "width": 2400,
+          "file": "web-images/native/img34_website-2400.webp",
+          "bytes": 125258
+        }
+      ]
+    },
+    "img35_fireworks.jpg": {
+      "original_bytes": 180197,
+      "variants": [
+        {
+          "width": 480,
+          "file": "web-images/native/img35_fireworks-480.webp",
+          "bytes": 30216
+        },
+        {
+          "width": 960,
+          "file": "web-images/native/img35_fireworks-960.webp",
+          "bytes": 106868
+        },
+        {
+          "width": 1620,
+          "file": "web-images/native/img35_fireworks-1620.webp",
+          "bytes": 258768
+        }
+      ]
+    }
+  }
+}
